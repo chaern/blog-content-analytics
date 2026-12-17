@@ -1,0 +1,1856 @@
+{
+ "generated_from": "data/raw/*.csv (네이버 블로그 통계 캡처 전사)",
+ "last_post_month": "2024-08",
+ "checks": [
+  {
+   "check": "월 데이터 연속성",
+   "ok": true,
+   "detail": "2024-10 ~ 2026-11, 26개월 빠짐 없음",
+   "level": "error"
+  },
+  {
+   "check": "조회수 = 피이웃+서로이웃+기타",
+   "ok": true,
+   "detail": "모든 달 일치",
+   "level": "error"
+  },
+  {
+   "check": "순방문자수 구분값 합계",
+   "ok": true,
+   "detail": "구분값 합이 전체보다 큰 달: 2024-12, 2025-03, 2025-04. 한 사람이 한 달 안에 여러 구분으로 집계될 수 있어 순방문자수는 구분별로 더하지 않는다.",
+   "level": "note"
+  },
+  {
+   "check": "조회수 ≥ 순방문자수",
+   "ok": true,
+   "detail": "모든 달 충족",
+   "level": "error"
+  },
+  {
+   "check": "유입경로 비율 합 = 100%",
+   "ok": true,
+   "detail": "월별 합계 2024-10 99.99%, 2024-11 100.00%, 2024-12 100.00%, 2025-01 100.00%, 2025-02 100.01%",
+   "level": "error"
+  },
+  {
+   "check": "상세 유입경로 정렬",
+   "ok": true,
+   "detail": "모든 달 비율 내림차순",
+   "level": "error"
+  }
+ ],
+ "monthly": [
+  {
+   "month": "2024-10",
+   "views": 452,
+   "visitors": 422,
+   "views_per_visitor": 1.07,
+   "months_since_last_post": 2,
+   "spike": true,
+   "t": 0,
+   "yoy_views": null
+  },
+  {
+   "month": "2024-11",
+   "views": 178,
+   "visitors": 167,
+   "views_per_visitor": 1.07,
+   "months_since_last_post": 3,
+   "spike": false,
+   "t": 1,
+   "yoy_views": null
+  },
+  {
+   "month": "2024-12",
+   "views": 168,
+   "visitors": 158,
+   "views_per_visitor": 1.06,
+   "months_since_last_post": 4,
+   "spike": false,
+   "t": 2,
+   "yoy_views": null
+  },
+  {
+   "month": "2025-01",
+   "views": 198,
+   "visitors": 173,
+   "views_per_visitor": 1.14,
+   "months_since_last_post": 5,
+   "spike": false,
+   "t": 3,
+   "yoy_views": null
+  },
+  {
+   "month": "2025-02",
+   "views": 141,
+   "visitors": 133,
+   "views_per_visitor": 1.06,
+   "months_since_last_post": 6,
+   "spike": false,
+   "t": 4,
+   "yoy_views": null
+  },
+  {
+   "month": "2025-03",
+   "views": 131,
+   "visitors": 120,
+   "views_per_visitor": 1.09,
+   "months_since_last_post": 7,
+   "spike": false,
+   "t": 5,
+   "yoy_views": null
+  },
+  {
+   "month": "2025-04",
+   "views": 130,
+   "visitors": 115,
+   "views_per_visitor": 1.13,
+   "months_since_last_post": 8,
+   "spike": false,
+   "t": 6,
+   "yoy_views": null
+  },
+  {
+   "month": "2025-05",
+   "views": 130,
+   "visitors": 122,
+   "views_per_visitor": 1.07,
+   "months_since_last_post": 9,
+   "spike": false,
+   "t": 7,
+   "yoy_views": null
+  },
+  {
+   "month": "2025-06",
+   "views": 107,
+   "visitors": 102,
+   "views_per_visitor": 1.05,
+   "months_since_last_post": 10,
+   "spike": false,
+   "t": 8,
+   "yoy_views": null
+  },
+  {
+   "month": "2025-07",
+   "views": 105,
+   "visitors": 99,
+   "views_per_visitor": 1.06,
+   "months_since_last_post": 11,
+   "spike": false,
+   "t": 9,
+   "yoy_views": null
+  },
+  {
+   "month": "2025-08",
+   "views": 85,
+   "visitors": 75,
+   "views_per_visitor": 1.13,
+   "months_since_last_post": 12,
+   "spike": false,
+   "t": 10,
+   "yoy_views": null
+  },
+  {
+   "month": "2025-09",
+   "views": 54,
+   "visitors": 50,
+   "views_per_visitor": 1.08,
+   "months_since_last_post": 13,
+   "spike": false,
+   "t": 11,
+   "yoy_views": null
+  },
+  {
+   "month": "2025-10",
+   "views": 105,
+   "visitors": 95,
+   "views_per_visitor": 1.11,
+   "months_since_last_post": 14,
+   "spike": true,
+   "t": 12,
+   "yoy_views": -0.768
+  },
+  {
+   "month": "2025-11",
+   "views": 71,
+   "visitors": 66,
+   "views_per_visitor": 1.08,
+   "months_since_last_post": 15,
+   "spike": false,
+   "t": 13,
+   "yoy_views": -0.601
+  },
+  {
+   "month": "2025-12",
+   "views": 45,
+   "visitors": 44,
+   "views_per_visitor": 1.02,
+   "months_since_last_post": 16,
+   "spike": false,
+   "t": 14,
+   "yoy_views": -0.732
+  },
+  {
+   "month": "2026-01",
+   "views": 57,
+   "visitors": 54,
+   "views_per_visitor": 1.06,
+   "months_since_last_post": 17,
+   "spike": false,
+   "t": 15,
+   "yoy_views": -0.712
+  },
+  {
+   "month": "2026-02",
+   "views": 55,
+   "visitors": 52,
+   "views_per_visitor": 1.06,
+   "months_since_last_post": 18,
+   "spike": false,
+   "t": 16,
+   "yoy_views": -0.61
+  },
+  {
+   "month": "2026-03",
+   "views": 46,
+   "visitors": 44,
+   "views_per_visitor": 1.05,
+   "months_since_last_post": 19,
+   "spike": false,
+   "t": 17,
+   "yoy_views": -0.649
+  },
+  {
+   "month": "2026-04",
+   "views": 103,
+   "visitors": 72,
+   "views_per_visitor": 1.43,
+   "months_since_last_post": 20,
+   "spike": true,
+   "t": 18,
+   "yoy_views": -0.208
+  },
+  {
+   "month": "2026-05",
+   "views": 24,
+   "visitors": 22,
+   "views_per_visitor": 1.09,
+   "months_since_last_post": 21,
+   "spike": false,
+   "t": 19,
+   "yoy_views": -0.815
+  },
+  {
+   "month": "2026-06",
+   "views": 29,
+   "visitors": 26,
+   "views_per_visitor": 1.12,
+   "months_since_last_post": 22,
+   "spike": false,
+   "t": 20,
+   "yoy_views": -0.729
+  },
+  {
+   "month": "2026-07",
+   "views": 21,
+   "visitors": 19,
+   "views_per_visitor": 1.11,
+   "months_since_last_post": 23,
+   "spike": false,
+   "t": 21,
+   "yoy_views": -0.8
+  },
+  {
+   "month": "2026-08",
+   "views": 19,
+   "visitors": 19,
+   "views_per_visitor": 1.0,
+   "months_since_last_post": 24,
+   "spike": false,
+   "t": 22,
+   "yoy_views": -0.776
+  },
+  {
+   "month": "2026-09",
+   "views": 15,
+   "visitors": 12,
+   "views_per_visitor": 1.25,
+   "months_since_last_post": 25,
+   "spike": false,
+   "t": 23,
+   "yoy_views": -0.722
+  },
+  {
+   "month": "2026-10",
+   "views": 21,
+   "visitors": 16,
+   "views_per_visitor": 1.31,
+   "months_since_last_post": 26,
+   "spike": false,
+   "t": 24,
+   "yoy_views": -0.8
+  },
+  {
+   "month": "2026-11",
+   "views": 36,
+   "visitors": 25,
+   "views_per_visitor": 1.44,
+   "months_since_last_post": 27,
+   "spike": true,
+   "t": 25,
+   "yoy_views": -0.493
+  }
+ ],
+ "decay": {
+  "all": {
+   "monthly_change": -0.09817460984380011,
+   "half_life_months": 6.707809398344207,
+   "intercept": 251.52666340291668,
+   "slope": -0.10333435841677995,
+   "from": "2024-10",
+   "to": "2026-11",
+   "n": 26
+  },
+  "excluding_spikes": {
+   "monthly_change": -0.10330701773438955,
+   "half_life_months": 6.356713810502935,
+   "intercept": 240.15203942307195,
+   "slope": -0.10904174723340335,
+   "from": "2024-11",
+   "to": "2026-10",
+   "n": 22
+  }
+ },
+ "yoy": [
+  {
+   "month": "2025-10",
+   "views": 105,
+   "yoy_views": -0.768
+  },
+  {
+   "month": "2025-11",
+   "views": 71,
+   "yoy_views": -0.601
+  },
+  {
+   "month": "2025-12",
+   "views": 45,
+   "yoy_views": -0.732
+  },
+  {
+   "month": "2026-01",
+   "views": 57,
+   "yoy_views": -0.712
+  },
+  {
+   "month": "2026-02",
+   "views": 55,
+   "yoy_views": -0.61
+  },
+  {
+   "month": "2026-03",
+   "views": 46,
+   "yoy_views": -0.649
+  },
+  {
+   "month": "2026-04",
+   "views": 103,
+   "yoy_views": -0.208
+  },
+  {
+   "month": "2026-05",
+   "views": 24,
+   "yoy_views": -0.815
+  },
+  {
+   "month": "2026-06",
+   "views": 29,
+   "yoy_views": -0.729
+  },
+  {
+   "month": "2026-07",
+   "views": 21,
+   "yoy_views": -0.8
+  },
+  {
+   "month": "2026-08",
+   "views": 19,
+   "yoy_views": -0.776
+  },
+  {
+   "month": "2026-09",
+   "views": 15,
+   "yoy_views": -0.722
+  },
+  {
+   "month": "2026-10",
+   "views": 21,
+   "yoy_views": -0.8
+  },
+  {
+   "month": "2026-11",
+   "views": 36,
+   "yoy_views": -0.493
+  }
+ ],
+ "inflow": [
+  {
+   "month": "2024-10",
+   "inflow_count_est": 409,
+   "inflow_fit_max_error_pct": 0.0,
+   "search_share": 86.06,
+   "naver_search_share": 68.21,
+   "mobile_share": 83.36,
+   "top_channel": "네이버 통합검색_모바일",
+   "top_channel_share": 48.9,
+   "views": 452
+  },
+  {
+   "month": "2024-11",
+   "inflow_count_est": 152,
+   "inflow_fit_max_error_pct": 0.0,
+   "search_share": 90.79,
+   "naver_search_share": 86.19,
+   "mobile_share": 88.16,
+   "top_channel": "네이버 통합검색_모바일",
+   "top_channel_share": 67.11,
+   "views": 178
+  },
+  {
+   "month": "2024-12",
+   "inflow_count_est": 137,
+   "inflow_fit_max_error_pct": 0.0,
+   "search_share": 94.89,
+   "naver_search_share": 86.13,
+   "mobile_share": 85.4,
+   "top_channel": "네이버 통합검색_모바일",
+   "top_channel_share": 68.61,
+   "views": 168
+  },
+  {
+   "month": "2025-01",
+   "inflow_count_est": 179,
+   "inflow_fit_max_error_pct": 0.0,
+   "search_share": 89.38,
+   "naver_search_share": 82.68,
+   "mobile_share": 88.83,
+   "top_channel": "네이버 통합검색_모바일",
+   "top_channel_share": 60.34,
+   "views": 198
+  },
+  {
+   "month": "2025-02",
+   "inflow_count_est": 118,
+   "inflow_fit_max_error_pct": 0.0,
+   "search_share": 90.68,
+   "naver_search_share": 87.29,
+   "mobile_share": 91.53,
+   "top_channel": "네이버 통합검색_모바일",
+   "top_channel_share": 65.25,
+   "views": 141
+  }
+ ],
+ "channel_groups": [
+  {
+   "month": "2024-10",
+   "네이버 검색": 68.21,
+   "네이버 플레이스": 1.22,
+   "다음 검색": 17.36,
+   "블로그 내부": 2.44,
+   "포털 기타": 10.27,
+   "해외 검색엔진": 0.49
+  },
+  {
+   "month": "2024-11",
+   "네이버 검색": 86.19,
+   "네이버 플레이스": 3.29,
+   "다음 검색": 4.6,
+   "블로그 내부": 2.63,
+   "포털 기타": 3.29,
+   "해외 검색엔진": 0.0
+  },
+  {
+   "month": "2024-12",
+   "네이버 검색": 86.13,
+   "네이버 플레이스": 2.19,
+   "다음 검색": 8.03,
+   "블로그 내부": 2.19,
+   "포털 기타": 0.73,
+   "해외 검색엔진": 0.73
+  },
+  {
+   "month": "2025-01",
+   "네이버 검색": 82.68,
+   "네이버 플레이스": 5.59,
+   "다음 검색": 6.14,
+   "블로그 내부": 2.79,
+   "포털 기타": 2.24,
+   "해외 검색엔진": 0.56
+  },
+  {
+   "month": "2025-02",
+   "네이버 검색": 87.29,
+   "네이버 플레이스": 5.93,
+   "다음 검색": 3.39,
+   "블로그 내부": 1.7,
+   "포털 기타": 1.7,
+   "해외 검색엔진": 0.0
+  }
+ ],
+ "keyword_topics_month": [
+  {
+   "month": "2024-10",
+   "개나리아구찜": 4.89,
+   "고구마 에어프라이어": 0.49,
+   "괘법르네시떼 돼지찌개": 1.22,
+   "기타": 0.49,
+   "김해공항 설렁탕": 0.0,
+   "덕천 더도이·국밥": 0.73,
+   "돈키호테 키리모찌": 3.18,
+   "명지 카페 데미타세": 0.98,
+   "부산대 돈쇼우": 3.67,
+   "서면 지코바": 1.96,
+   "세부 여행": 0.49,
+   "이정태 본참치": 0.98,
+   "자갈치 영도상회": 0.0,
+   "중앙동 오향장육": 7.82
+  },
+  {
+   "month": "2024-11",
+   "개나리아구찜": 0.66,
+   "고구마 에어프라이어": 0.0,
+   "괘법르네시떼 돼지찌개": 8.55,
+   "기타": 0.0,
+   "김해공항 설렁탕": 2.64,
+   "덕천 더도이·국밥": 1.32,
+   "돈키호테 키리모찌": 11.85,
+   "명지 카페 데미타세": 1.97,
+   "부산대 돈쇼우": 1.97,
+   "서면 지코바": 5.27,
+   "세부 여행": 1.32,
+   "이정태 본참치": 1.97,
+   "자갈치 영도상회": 0.0,
+   "중앙동 오향장육": 0.0
+  },
+  {
+   "month": "2024-12",
+   "개나리아구찜": 0.0,
+   "고구마 에어프라이어": 0.0,
+   "괘법르네시떼 돼지찌개": 8.76,
+   "기타": 0.0,
+   "김해공항 설렁탕": 0.0,
+   "덕천 더도이·국밥": 0.73,
+   "돈키호테 키리모찌": 28.47,
+   "명지 카페 데미타세": 0.0,
+   "부산대 돈쇼우": 0.0,
+   "서면 지코바": 1.46,
+   "세부 여행": 2.19,
+   "이정태 본참치": 1.46,
+   "자갈치 영도상회": 0.0,
+   "중앙동 오향장육": 0.0
+  },
+  {
+   "month": "2025-01",
+   "개나리아구찜": 0.0,
+   "고구마 에어프라이어": 0.0,
+   "괘법르네시떼 돼지찌개": 3.36,
+   "기타": 2.8,
+   "김해공항 설렁탕": 0.0,
+   "덕천 더도이·국밥": 2.24,
+   "돈키호테 키리모찌": 20.69,
+   "명지 카페 데미타세": 0.0,
+   "부산대 돈쇼우": 0.0,
+   "서면 지코바": 1.12,
+   "세부 여행": 0.56,
+   "이정태 본참치": 1.12,
+   "자갈치 영도상회": 1.12,
+   "중앙동 오향장육": 0.0
+  },
+  {
+   "month": "2025-02",
+   "개나리아구찜": 0.0,
+   "고구마 에어프라이어": 0.0,
+   "괘법르네시떼 돼지찌개": 6.79,
+   "기타": 1.7,
+   "김해공항 설렁탕": 0.0,
+   "덕천 더도이·국밥": 4.25,
+   "돈키호테 키리모찌": 19.49,
+   "명지 카페 데미타세": 0.0,
+   "부산대 돈쇼우": 0.0,
+   "서면 지코바": 0.0,
+   "세부 여행": 0.0,
+   "이정태 본참치": 0.0,
+   "자갈치 영도상회": 1.69,
+   "중앙동 오향장육": 0.0
+  }
+ ],
+ "keyword_topic_totals": [
+  {
+   "topic": "돈키호테 키리모찌",
+   "count_est": 130,
+   "sponsored": false
+  },
+  {
+   "topic": "괘법르네시떼 돼지찌개",
+   "count_est": 44,
+   "sponsored": false
+  },
+  {
+   "topic": "중앙동 오향장육",
+   "count_est": 32,
+   "sponsored": false
+  },
+  {
+   "topic": "개나리아구찜",
+   "count_est": 21,
+   "sponsored": false
+  },
+  {
+   "topic": "서면 지코바",
+   "count_est": 20,
+   "sponsored": false
+  },
+  {
+   "topic": "부산대 돈쇼우",
+   "count_est": 18,
+   "sponsored": false
+  },
+  {
+   "topic": "덕천 더도이·국밥",
+   "count_est": 15,
+   "sponsored": false
+  },
+  {
+   "topic": "이정태 본참치",
+   "count_est": 11,
+   "sponsored": false
+  },
+  {
+   "topic": "기타",
+   "count_est": 9,
+   "sponsored": false
+  },
+  {
+   "topic": "세부 여행",
+   "count_est": 8,
+   "sponsored": false
+  },
+  {
+   "topic": "명지 카페 데미타세",
+   "count_est": 7,
+   "sponsored": true
+  },
+  {
+   "topic": "김해공항 설렁탕",
+   "count_est": 4,
+   "sponsored": false
+  },
+  {
+   "topic": "자갈치 영도상회",
+   "count_est": 4,
+   "sponsored": true
+  },
+  {
+   "topic": "고구마 에어프라이어",
+   "count_est": 2,
+   "sponsored": false
+  }
+ ],
+ "keyword_coverage": [
+  {
+   "month": "2024-10",
+   "top20_share": 26.9
+  },
+  {
+   "month": "2024-11",
+   "top20_share": 37.52
+  },
+  {
+   "month": "2024-12",
+   "top20_share": 43.07
+  },
+  {
+   "month": "2025-01",
+   "top20_share": 33.01
+  },
+  {
+   "month": "2025-02",
+   "top20_share": 33.92
+  }
+ ],
+ "intent": [
+  {
+   "month": "2024-10",
+   "장소·상품명형": 25.92,
+   "정보형": 0.98,
+   "info_share_of_top20": 0.036,
+   "kirimochi_share_of_top20": 0.118,
+   "top20_share": 26.9
+  },
+  {
+   "month": "2024-11",
+   "장소·상품명형": 36.86,
+   "정보형": 0.66,
+   "info_share_of_top20": 0.018,
+   "kirimochi_share_of_top20": 0.316,
+   "top20_share": 37.52
+  },
+  {
+   "month": "2024-12",
+   "장소·상품명형": 32.12,
+   "정보형": 10.95,
+   "info_share_of_top20": 0.254,
+   "kirimochi_share_of_top20": 0.661,
+   "top20_share": 43.07
+  },
+  {
+   "month": "2025-01",
+   "장소·상품명형": 22.38,
+   "정보형": 10.63,
+   "info_share_of_top20": 0.322,
+   "kirimochi_share_of_top20": 0.627,
+   "top20_share": 33.01
+  },
+  {
+   "month": "2025-02",
+   "장소·상품명형": 25.44,
+   "정보형": 8.48,
+   "info_share_of_top20": 0.25,
+   "kirimochi_share_of_top20": 0.575,
+   "top20_share": 33.92
+  }
+ ],
+ "keywords": [
+  {
+   "month": "2024-10",
+   "rank": 1,
+   "keyword": "중앙동 오향장육",
+   "share_pct": 7.09,
+   "topic": "중앙동 오향장육",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 29
+  },
+  {
+   "month": "2024-10",
+   "rank": 2,
+   "keyword": "개나리아구찜",
+   "share_pct": 4.4,
+   "topic": "개나리아구찜",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 18
+  },
+  {
+   "month": "2024-10",
+   "rank": 3,
+   "keyword": "부산대 돈쇼우 평일 웨이팅",
+   "share_pct": 1.96,
+   "topic": "부산대 돈쇼우",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 8
+  },
+  {
+   "month": "2024-10",
+   "rank": 4,
+   "keyword": "서면 지코바",
+   "share_pct": 1.96,
+   "topic": "서면 지코바",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 8
+  },
+  {
+   "month": "2024-10",
+   "rank": 5,
+   "keyword": "돈키호테 키리모찌",
+   "share_pct": 1.47,
+   "topic": "돈키호테 키리모찌",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 6
+  },
+  {
+   "month": "2024-10",
+   "rank": 6,
+   "keyword": "르네시떼 맛집",
+   "share_pct": 1.22,
+   "topic": "괘법르네시떼 돼지찌개",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 5
+  },
+  {
+   "month": "2024-10",
+   "rank": 7,
+   "keyword": "돈쇼우 평일 웨이팅",
+   "share_pct": 1.22,
+   "topic": "부산대 돈쇼우",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 5
+  },
+  {
+   "month": "2024-10",
+   "rank": 8,
+   "keyword": "일본 아이리스 오야마 산리오 캐릭터 찹쌀…",
+   "share_pct": 0.98,
+   "topic": "돈키호테 키리모찌",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 4
+  },
+  {
+   "month": "2024-10",
+   "rank": 9,
+   "keyword": "부산 덕천 더도이",
+   "share_pct": 0.73,
+   "topic": "덕천 더도이·국밥",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 3
+  },
+  {
+   "month": "2024-10",
+   "rank": 10,
+   "keyword": "일본 돈키호테 키리모찌",
+   "share_pct": 0.73,
+   "topic": "돈키호테 키리모찌",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 3
+  },
+  {
+   "month": "2024-10",
+   "rank": 11,
+   "keyword": "중앙동오향장육",
+   "share_pct": 0.73,
+   "topic": "중앙동 오향장육",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 3
+  },
+  {
+   "month": "2024-10",
+   "rank": 12,
+   "keyword": "개나리 아구찜",
+   "share_pct": 0.49,
+   "topic": "개나리아구찜",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2024-10",
+   "rank": 13,
+   "keyword": "고구마 에어프라이어 시간",
+   "share_pct": 0.49,
+   "topic": "고구마 에어프라이어",
+   "intent": "정보형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2024-10",
+   "rank": 14,
+   "keyword": "메쉬드포테이토 양념",
+   "share_pct": 0.49,
+   "topic": "기타",
+   "intent": "정보형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2024-10",
+   "rank": 15,
+   "keyword": "명지 아외카페",
+   "share_pct": 0.49,
+   "topic": "명지 카페 데미타세",
+   "intent": "장소·상품명형",
+   "sponsored": true,
+   "count_est": 2
+  },
+  {
+   "month": "2024-10",
+   "rank": 16,
+   "keyword": "명지아외카페",
+   "share_pct": 0.49,
+   "topic": "명지 카페 데미타세",
+   "intent": "장소·상품명형",
+   "sponsored": true,
+   "count_est": 2
+  },
+  {
+   "month": "2024-10",
+   "rank": 17,
+   "keyword": "본참치",
+   "share_pct": 0.49,
+   "topic": "이정태 본참치",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2024-10",
+   "rank": 18,
+   "keyword": "부산대 돈쇼우 평일",
+   "share_pct": 0.49,
+   "topic": "부산대 돈쇼우",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2024-10",
+   "rank": 19,
+   "keyword": "세부 707레스토랑",
+   "share_pct": 0.49,
+   "topic": "세부 여행",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2024-10",
+   "rank": 20,
+   "keyword": "이정태본참치 골드",
+   "share_pct": 0.49,
+   "topic": "이정태 본참치",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2024-11",
+   "rank": 1,
+   "keyword": "돈키호테 키리모찌",
+   "share_pct": 7.89,
+   "topic": "돈키호테 키리모찌",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 12
+  },
+  {
+   "month": "2024-11",
+   "rank": 2,
+   "keyword": "르네시떼 맛집",
+   "share_pct": 5.92,
+   "topic": "괘법르네시떼 돼지찌개",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 9
+  },
+  {
+   "month": "2024-11",
+   "rank": 3,
+   "keyword": "서면 지코바",
+   "share_pct": 3.95,
+   "topic": "서면 지코바",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 6
+  },
+  {
+   "month": "2024-11",
+   "rank": 4,
+   "keyword": "괘법르네시떼 맛집",
+   "share_pct": 1.97,
+   "topic": "괘법르네시떼 돼지찌개",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 3
+  },
+  {
+   "month": "2024-11",
+   "rank": 5,
+   "keyword": "명지아외카페",
+   "share_pct": 1.97,
+   "topic": "명지 카페 데미타세",
+   "intent": "장소·상품명형",
+   "sponsored": true,
+   "count_est": 3
+  },
+  {
+   "month": "2024-11",
+   "rank": 6,
+   "keyword": "부산대 돈쇼우 평일 웨이팅",
+   "share_pct": 1.97,
+   "topic": "부산대 돈쇼우",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 3
+  },
+  {
+   "month": "2024-11",
+   "rank": 7,
+   "keyword": "이정태 본참치 골드",
+   "share_pct": 1.97,
+   "topic": "이정태 본참치",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 3
+  },
+  {
+   "month": "2024-11",
+   "rank": 8,
+   "keyword": "덕천 24시 국밥",
+   "share_pct": 1.32,
+   "topic": "덕천 더도이·국밥",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2024-11",
+   "rank": 9,
+   "keyword": "막탄 라오라오",
+   "share_pct": 1.32,
+   "topic": "세부 여행",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2024-11",
+   "rank": 10,
+   "keyword": "서면지코바",
+   "share_pct": 1.32,
+   "topic": "서면 지코바",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2024-11",
+   "rank": 11,
+   "keyword": "일본 돈키호테 모찌",
+   "share_pct": 1.32,
+   "topic": "돈키호테 키리모찌",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2024-11",
+   "rank": 12,
+   "keyword": "일본 산리오 키리모찌",
+   "share_pct": 1.32,
+   "topic": "돈키호테 키리모찌",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2024-11",
+   "rank": 13,
+   "keyword": "개나리아구찜 공기밥",
+   "share_pct": 0.66,
+   "topic": "개나리아구찜",
+   "intent": "정보형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2024-11",
+   "rank": 14,
+   "keyword": "공항 선농설렁탕",
+   "share_pct": 0.66,
+   "topic": "김해공항 설렁탕",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2024-11",
+   "rank": 15,
+   "keyword": "괘법 돼지찌개",
+   "share_pct": 0.66,
+   "topic": "괘법르네시떼 돼지찌개",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2024-11",
+   "rank": 16,
+   "keyword": "김해공항 근처 선농설렁탕",
+   "share_pct": 0.66,
+   "topic": "김해공항 설렁탕",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2024-11",
+   "rank": 17,
+   "keyword": "김해공항 선농설렁탕",
+   "share_pct": 0.66,
+   "topic": "김해공항 설렁탕",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2024-11",
+   "rank": 18,
+   "keyword": "김해공항 설농설렁탕",
+   "share_pct": 0.66,
+   "topic": "김해공항 설렁탕",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2024-11",
+   "rank": 19,
+   "keyword": "돈키호테 산리오 찹쌀떡",
+   "share_pct": 0.66,
+   "topic": "돈키호테 키리모찌",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2024-11",
+   "rank": 20,
+   "keyword": "돈키호테 산리오 키리모찌",
+   "share_pct": 0.66,
+   "topic": "돈키호테 키리모찌",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2024-12",
+   "rank": 1,
+   "keyword": "돈키호테 키리모찌",
+   "share_pct": 13.87,
+   "topic": "돈키호테 키리모찌",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 19
+  },
+  {
+   "month": "2024-12",
+   "rank": 2,
+   "keyword": "르네시떼 맛집",
+   "share_pct": 2.92,
+   "topic": "괘법르네시떼 돼지찌개",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 4
+  },
+  {
+   "month": "2024-12",
+   "rank": 3,
+   "keyword": "산리오 키리모찌",
+   "share_pct": 2.92,
+   "topic": "돈키호테 키리모찌",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 4
+  },
+  {
+   "month": "2024-12",
+   "rank": 4,
+   "keyword": "괘법르네시떼 맛집",
+   "share_pct": 2.19,
+   "topic": "괘법르네시떼 돼지찌개",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 3
+  },
+  {
+   "month": "2024-12",
+   "rank": 5,
+   "keyword": "르네시떼 돼지찌개",
+   "share_pct": 2.19,
+   "topic": "괘법르네시떼 돼지찌개",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 3
+  },
+  {
+   "month": "2024-12",
+   "rank": 6,
+   "keyword": "키리모찌 에어프라이어",
+   "share_pct": 2.19,
+   "topic": "돈키호테 키리모찌",
+   "intent": "정보형",
+   "sponsored": false,
+   "count_est": 3
+  },
+  {
+   "month": "2024-12",
+   "rank": 7,
+   "keyword": "돈키호테 산리오 모찌",
+   "share_pct": 1.46,
+   "topic": "돈키호테 키리모찌",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2024-12",
+   "rank": 8,
+   "keyword": "돈키호테 산리오 키리모찌",
+   "share_pct": 1.46,
+   "topic": "돈키호테 키리모찌",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2024-12",
+   "rank": 9,
+   "keyword": "돈키호테 키리모찌 가격",
+   "share_pct": 1.46,
+   "topic": "돈키호테 키리모찌",
+   "intent": "정보형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2024-12",
+   "rank": 10,
+   "keyword": "산리오 키리모찌 굽는법",
+   "share_pct": 1.46,
+   "topic": "돈키호테 키리모찌",
+   "intent": "정보형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2024-12",
+   "rank": 11,
+   "keyword": "서면 지코바",
+   "share_pct": 1.46,
+   "topic": "서면 지코바",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2024-12",
+   "rank": 12,
+   "keyword": "아얄라몰 대가",
+   "share_pct": 1.46,
+   "topic": "세부 여행",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2024-12",
+   "rank": 13,
+   "keyword": "이정태 본참치 상품권",
+   "share_pct": 1.46,
+   "topic": "이정태 본참치",
+   "intent": "정보형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2024-12",
+   "rank": 14,
+   "keyword": "일본 키리모찌 가격",
+   "share_pct": 1.46,
+   "topic": "돈키호테 키리모찌",
+   "intent": "정보형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2024-12",
+   "rank": 15,
+   "keyword": "일본 키리모찌 먹는법",
+   "share_pct": 1.46,
+   "topic": "돈키호테 키리모찌",
+   "intent": "정보형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2024-12",
+   "rank": 16,
+   "keyword": "Sm몰 라오라오",
+   "share_pct": 0.73,
+   "topic": "세부 여행",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2024-12",
+   "rank": 17,
+   "keyword": "괘법동조돼지",
+   "share_pct": 0.73,
+   "topic": "괘법르네시떼 돼지찌개",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2024-12",
+   "rank": 18,
+   "keyword": "궤법르네시떼 노상주차",
+   "share_pct": 0.73,
+   "topic": "괘법르네시떼 돼지찌개",
+   "intent": "정보형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2024-12",
+   "rank": 19,
+   "keyword": "기리모찌 돈키호테 가격",
+   "share_pct": 0.73,
+   "topic": "돈키호테 키리모찌",
+   "intent": "정보형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2024-12",
+   "rank": 20,
+   "keyword": "더도이 본점 김치",
+   "share_pct": 0.73,
+   "topic": "덕천 더도이·국밥",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2025-01",
+   "rank": 1,
+   "keyword": "산리오 키리모찌",
+   "share_pct": 6.15,
+   "topic": "돈키호테 키리모찌",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 11
+  },
+  {
+   "month": "2025-01",
+   "rank": 2,
+   "keyword": "돈키호테 키리모찌",
+   "share_pct": 5.03,
+   "topic": "돈키호테 키리모찌",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 9
+  },
+  {
+   "month": "2025-01",
+   "rank": 3,
+   "keyword": "호랑이젤라떡 낱개",
+   "share_pct": 3.91,
+   "topic": "돈키호테 키리모찌",
+   "intent": "정보형",
+   "sponsored": false,
+   "count_est": 7
+  },
+  {
+   "month": "2025-01",
+   "rank": 4,
+   "keyword": "괘법르네시떼 맛집",
+   "share_pct": 1.68,
+   "topic": "괘법르네시떼 돼지찌개",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 3
+  },
+  {
+   "month": "2025-01",
+   "rank": 5,
+   "keyword": "돈키호테 키리모찌 가격",
+   "share_pct": 1.68,
+   "topic": "돈키호테 키리모찌",
+   "intent": "정보형",
+   "sponsored": false,
+   "count_est": 3
+  },
+  {
+   "month": "2025-01",
+   "rank": 6,
+   "keyword": "르네시떼 맛집",
+   "share_pct": 1.68,
+   "topic": "괘법르네시떼 돼지찌개",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 3
+  },
+  {
+   "month": "2025-01",
+   "rank": 7,
+   "keyword": "일본모찌 에어프라이어 구우는법",
+   "share_pct": 1.68,
+   "topic": "돈키호테 키리모찌",
+   "intent": "정보형",
+   "sponsored": false,
+   "count_est": 3
+  },
+  {
+   "month": "2025-01",
+   "rank": 8,
+   "keyword": "버크셔 로스카츠vs특로스",
+   "share_pct": 1.12,
+   "topic": "기타",
+   "intent": "정보형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2025-01",
+   "rank": 9,
+   "keyword": "부산 강서구 수구레국밥",
+   "share_pct": 1.12,
+   "topic": "덕천 더도이·국밥",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2025-01",
+   "rank": 10,
+   "keyword": "산리오키리모찌굽는방법",
+   "share_pct": 1.12,
+   "topic": "돈키호테 키리모찌",
+   "intent": "정보형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2025-01",
+   "rank": 11,
+   "keyword": "서면 지코바",
+   "share_pct": 1.12,
+   "topic": "서면 지코바",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2025-01",
+   "rank": 12,
+   "keyword": "이정태본참치 골드",
+   "share_pct": 1.12,
+   "topic": "이정태 본참치",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2025-01",
+   "rank": 13,
+   "keyword": "자갈치시장 회",
+   "share_pct": 1.12,
+   "topic": "자갈치 영도상회",
+   "intent": "장소·상품명형",
+   "sponsored": true,
+   "count_est": 2
+  },
+  {
+   "month": "2025-01",
+   "rank": 14,
+   "keyword": "키리모찌 돈키호테 가격",
+   "share_pct": 1.12,
+   "topic": "돈키호테 키리모찌",
+   "intent": "정보형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2025-01",
+   "rank": 15,
+   "keyword": "sm몰 라오라오",
+   "share_pct": 0.56,
+   "topic": "세부 여행",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2025-01",
+   "rank": 16,
+   "keyword": "구포르하임",
+   "share_pct": 0.56,
+   "topic": "기타",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2025-01",
+   "rank": 17,
+   "keyword": "기장 칼칼한",
+   "share_pct": 0.56,
+   "topic": "기타",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2025-01",
+   "rank": 18,
+   "keyword": "나가하마만게츠 토요일 오픈런",
+   "share_pct": 0.56,
+   "topic": "기타",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2025-01",
+   "rank": 19,
+   "keyword": "더도이종가집돼지국밥 본점",
+   "share_pct": 0.56,
+   "topic": "덕천 더도이·국밥",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2025-01",
+   "rank": 20,
+   "keyword": "덕천 24시 국밥",
+   "share_pct": 0.56,
+   "topic": "덕천 더도이·국밥",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2025-02",
+   "rank": 1,
+   "keyword": "산리오 키리모찌",
+   "share_pct": 10.17,
+   "topic": "돈키호테 키리모찌",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 12
+  },
+  {
+   "month": "2025-02",
+   "rank": 2,
+   "keyword": "돈키호테 키리모찌 가격",
+   "share_pct": 4.24,
+   "topic": "돈키호테 키리모찌",
+   "intent": "정보형",
+   "sponsored": false,
+   "count_est": 5
+  },
+  {
+   "month": "2025-02",
+   "rank": 3,
+   "keyword": "르네시떼맛집",
+   "share_pct": 2.54,
+   "topic": "괘법르네시떼 돼지찌개",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 3
+  },
+  {
+   "month": "2025-02",
+   "rank": 4,
+   "keyword": "돈키호테 산리오 모찌",
+   "share_pct": 1.69,
+   "topic": "돈키호테 키리모찌",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2025-02",
+   "rank": 5,
+   "keyword": "돈키호테 키리모찌 먹는법",
+   "share_pct": 1.69,
+   "topic": "돈키호테 키리모찌",
+   "intent": "정보형",
+   "sponsored": false,
+   "count_est": 2
+  },
+  {
+   "month": "2025-02",
+   "rank": 6,
+   "keyword": "자갈치시장 회",
+   "share_pct": 1.69,
+   "topic": "자갈치 영도상회",
+   "intent": "장소·상품명형",
+   "sponsored": true,
+   "count_est": 2
+  },
+  {
+   "month": "2025-02",
+   "rank": 7,
+   "keyword": "경복궁근처 토속촌",
+   "share_pct": 0.85,
+   "topic": "기타",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2025-02",
+   "rank": 8,
+   "keyword": "괘법 르네시떼 맛집",
+   "share_pct": 0.85,
+   "topic": "괘법르네시떼 돼지찌개",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2025-02",
+   "rank": 9,
+   "keyword": "괘법르네시떼 돼지찌개",
+   "share_pct": 0.85,
+   "topic": "괘법르네시떼 돼지찌개",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2025-02",
+   "rank": 10,
+   "keyword": "괘법르네시떼 돼지찌게",
+   "share_pct": 0.85,
+   "topic": "괘법르네시떼 돼지찌개",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2025-02",
+   "rank": 11,
+   "keyword": "기장 연화리 바다뷰베이커리카페",
+   "share_pct": 0.85,
+   "topic": "기타",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2025-02",
+   "rank": 12,
+   "keyword": "더도이 뜻",
+   "share_pct": 0.85,
+   "topic": "덕천 더도이·국밥",
+   "intent": "정보형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2025-02",
+   "rank": 13,
+   "keyword": "더도이 수육백반 곱빼기",
+   "share_pct": 0.85,
+   "topic": "덕천 더도이·국밥",
+   "intent": "정보형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2025-02",
+   "rank": 14,
+   "keyword": "덕천 더도이종가집 포장",
+   "share_pct": 0.85,
+   "topic": "덕천 더도이·국밥",
+   "intent": "정보형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2025-02",
+   "rank": 15,
+   "keyword": "덕천 술집",
+   "share_pct": 0.85,
+   "topic": "덕천 더도이·국밥",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2025-02",
+   "rank": 16,
+   "keyword": "덕천24시국밥",
+   "share_pct": 0.85,
+   "topic": "덕천 더도이·국밥",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2025-02",
+   "rank": 17,
+   "keyword": "돈키호테 짱구 찹쌀떡",
+   "share_pct": 0.85,
+   "topic": "돈키호테 키리모찌",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2025-02",
+   "rank": 18,
+   "keyword": "돈키호테 키리모찌 산리오",
+   "share_pct": 0.85,
+   "topic": "돈키호테 키리모찌",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2025-02",
+   "rank": 19,
+   "keyword": "르네시떼 맛집",
+   "share_pct": 0.85,
+   "topic": "괘법르네시떼 돼지찌개",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  },
+  {
+   "month": "2025-02",
+   "rank": 20,
+   "keyword": "르네시떼 밀양돼지찌개",
+   "share_pct": 0.85,
+   "topic": "괘법르네시떼 돼지찌개",
+   "intent": "장소·상품명형",
+   "sponsored": false,
+   "count_est": 1
+  }
+ ],
+ "posts_2026_11": [
+  {
+   "rank": 1,
+   "title": "고구마 에어프라이어 시간 온도 고구마 굽는법",
+   "views": 6,
+   "written": "2024-05-10",
+   "sponsored": 0,
+   "age_months": 30,
+   "info_post": true
+  },
+  {
+   "rank": 2,
+   "title": "부산 수구레국밥 맛집 가야포차선지국밥 명지점",
+   "views": 4,
+   "written": "2024-05-08",
+   "sponsored": 0,
+   "age_months": 30,
+   "info_post": false
+  },
+  {
+   "rank": 2,
+   "title": "부산 중앙동 숨은 오향장육 맛집 석기시대",
+   "views": 4,
+   "written": "2024-06-26",
+   "sponsored": 0,
+   "age_months": 29,
+   "info_post": false
+  },
+  {
+   "rank": 4,
+   "title": "부산 명지 오션시티 밥집 홍익궁중전통육개장",
+   "views": 3,
+   "written": "2024-05-05",
+   "sponsored": 0,
+   "age_months": 30,
+   "info_post": false
+  },
+  {
+   "rank": 4,
+   "title": "일본 돈키호테 추천템 짱구 간식 산리오 키리모찌 굽는법",
+   "views": 3,
+   "written": "2024-08-09",
+   "sponsored": 0,
+   "age_months": 27,
+   "info_post": true
+  },
+  {
+   "rank": 6,
+   "title": "해운대 칸다소바 아부라소바 마제소바 비교 후기 및 주차…",
+   "views": 1,
+   "written": "2024-04-15",
+   "sponsored": 0,
+   "age_months": 31,
+   "info_post": false
+  },
+  {
+   "rank": 6,
+   "title": "부산 명지 오션시티 야외 카페 데미타세 에스프레소바",
+   "views": 1,
+   "written": "2024-04-26",
+   "sponsored": 1,
+   "age_months": 31,
+   "info_post": false
+  },
+  {
+   "rank": 6,
+   "title": "드립백 구매 가능한 모모스커피 영도",
+   "views": 1,
+   "written": "2024-05-13",
+   "sponsored": 0,
+   "age_months": 30,
+   "info_post": false
+  },
+  {
+   "rank": 6,
+   "title": "부산 사상터미널 괘법르네시떼 맛집 밀양돼지찌개",
+   "views": 1,
+   "written": "2024-05-26",
+   "sponsored": 0,
+   "age_months": 30,
+   "info_post": false
+  },
+  {
+   "rank": 6,
+   "title": "해운대구청 맛집 파스타애요 해운대본점",
+   "views": 1,
+   "written": "2024-06-19",
+   "sponsored": 1,
+   "age_months": 29,
+   "info_post": false
+  },
+  {
+   "rank": 6,
+   "title": "자갈치시장횟집 회센터 영도수산 영도상회",
+   "views": 1,
+   "written": "2024-06-28",
+   "sponsored": 1,
+   "age_months": 29,
+   "info_post": false
+  },
+  {
+   "rank": 6,
+   "title": "삼청동 빙수 맛집 삼청빙수 주말 웨이팅",
+   "views": 1,
+   "written": "2024-08-11",
+   "sponsored": 0,
+   "age_months": 27,
+   "info_post": false
+  }
+ ],
+ "post_summary": {
+  "posts_with_views": 12,
+  "listed_views": 27,
+  "month_views": 36,
+  "info_posts": 2,
+  "info_post_views": 9,
+  "sponsored_posts": 3,
+  "sponsored_views": 3,
+  "nonsponsored_posts": 9,
+  "nonsponsored_views": 24,
+  "age_min": 27,
+  "age_max": 31
+ },
+ "kpi": {
+  "peak_month": "2024-10",
+  "peak_views": 452,
+  "latest_month": "2026-11",
+  "latest_views": 36,
+  "total_views": 2526,
+  "months": 26
+ }
+}

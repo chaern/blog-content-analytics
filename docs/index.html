@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새 글 없이 27개월: 블로그 콘텐츠 성과 분석</title>
+<style>
+.viz-root{
+  color-scheme:light;
+  --page:#f9f9f9; --surface-1:#ffffff;
+  --text-primary:#191919; --text-secondary:#666666;
+  --grid:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,.10);
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17;
+  --fit:#8a8a8a; --note-bg:#f2f6fc; --warn-bg:#fff6e5;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])) .viz-root{
+    color-scheme:dark;
+    --page:#0b0b0b; --surface-1:#191919;
+    --text-primary:#efefef; --text-secondary:#9c9c9c;
+    --grid:#303030; --axis:#474747; --border:rgba(255,255,255,.10);
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23;
+    --fit:#8a8a8a; --note-bg:#16202e; --warn-bg:#2a2210;
+  }
+}
+:root[data-theme="dark"] .viz-root{
+  color-scheme:dark;
+  --page:#0b0b0b; --surface-1:#191919;
+  --text-primary:#efefef; --text-secondary:#9c9c9c;
+  --grid:#303030; --axis:#474747; --border:rgba(255,255,255,.10);
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23;
+  --fit:#8a8a8a; --note-bg:#16202e; --warn-bg:#2a2210;
+}
+*{box-sizing:border-box}
+body{margin:0}
+.viz-root{background:var(--page);color:var(--text-primary);
+  font-family:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  line-height:1.6;min-height:100vh;padding:40px 20px 80px}
+.wrap{max-width:1040px;margin:0 auto}
+header h1{font-size:28px;line-height:1.3;margin:0 0 8px}
+.sub{color:var(--text-secondary);margin:0 0 4px;font-size:15px}
+.meta{color:var(--text-secondary);font-size:13px;margin-top:12px}
+.meta a{color:inherit}
+h2{font-size:19px;margin:48px 0 6px}
+h3{font-size:15px;margin:0 0 4px}
+.lead{color:var(--text-secondary);margin:0 0 16px;font-size:14px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:20px 22px;margin:0 0 16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.kpi{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.kpi .v{font-size:28px;font-weight:700;line-height:1.2}
+.kpi .l{font-size:13px;color:var(--text-secondary);margin-top:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--text-secondary);margin:4px 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.key-line{width:16px;height:2px;border-radius:1px;display:inline-block}
+.key-dash{width:16px;height:0;border-top:2px dashed var(--fit);display:inline-block}
+.key-rect{width:10px;height:10px;border-radius:2px;display:inline-block}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:inherit}
+.tick{fill:var(--text-secondary);font-size:11px;font-variant-numeric:tabular-nums}
+.dl{fill:var(--text-primary);font-size:12px;font-weight:600}
+.dl2{fill:var(--text-secondary);font-size:11px}
+details{margin-top:10px;font-size:13px}
+summary{cursor:pointer;color:var(--text-secondary)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--grid)}
+th{color:var(--text-secondary);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--border);color:var(--text-secondary);white-space:nowrap}
+.tag.sp{border-color:var(--s2);color:var(--text-primary)}
+.find{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.find .card{margin:0}
+.find .label{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--text-secondary);margin-bottom:6px}
+ul.tight{margin:0;padding-left:18px} ul.tight li{margin:4px 0;font-size:14px}
+ol.act{margin:0;padding-left:20px} ol.act li{margin:10px 0;font-size:14px}
+ol.act b{display:block}
+.check{display:flex;gap:10px;font-size:13px;padding:6px 0;border-bottom:1px solid var(--grid)}
+.check .st{font-weight:700;min-width:44px}
+.check .st.ok{color:var(--s6)} .check .st.note{color:var(--text-secondary)}
+#tip{position:fixed;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);
+  border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 4px 16px rgba(0,0,0,.12);display:none;z-index:9;min-width:140px}
+#tip .t{color:var(--text-secondary);margin-bottom:4px}
+#tip .r{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#tip .r b{font-variant-numeric:tabular-nums}
+#tip .r i{width:12px;height:2px;display:inline-block;margin-right:6px;vertical-align:middle}
+.hit{fill:transparent;cursor:crosshair}
+.bar:hover,.bar:focus{opacity:.8;outline:none}
+.callout{background:var(--note-bg);border-radius:10px;padding:12px 14px;font-size:14px;margin-top:12px}
+.callout.w{background:var(--warn-bg)}
+footer{margin-top:56px;font-size:12px;color:var(--text-secondary)}
+@media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}.grid2,.find{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+
+<header>
+  <h1>새 글 없이 27개월, 이미 올린 콘텐츠는 얼마나 오래 방문을 만드는가</h1>
+  <p class="sub">개인 네이버 블로그(맛집·카페·여행·생활 정보, 체험단 글 포함) 26개월 통계 분석</p>
+  <p class="sub">마지막 글은 2024년 8월에 올렸고, 이후 새 글은 없습니다. 그래서 이 데이터는 <b>새 콘텐츠의 영향 없이, 이미 올린 콘텐츠의 성과가 시간에 따라 어떻게 줄어드는지</b>를 보여 줍니다.</p>
+  <p class="meta">데이터: 네이버 블로그 통계 캡처 → CSV 전사 · 기간 2024.10 ~ 2026.11 · 처리 코드와 지표 정의: <a href="https://github.com/chaern/blog-content-analytics">github.com/chaern/blog-content-analytics</a></p>
+</header>
+
+<section class="kpis" id="kpis"></section>
+
+<h2>1. 방문은 얼마나 빨리 줄어드는가</h2>
+<p class="lead">월별 조회수와 순방문자수. 회색 점선은 일시적으로 급증한 달을 뺀 22개월에 맞춘 지수 감소 곡선입니다.</p>
+<div class="card">
+  <div class="legend" id="lg-traffic"></div>
+  <div id="ch-traffic"></div>
+  <div class="callout" id="decay-note"></div>
+  <details><summary>표로 보기</summary><div id="tb-traffic"></div></details>
+</div>
+
+<h2>2. 방문은 어디서 오는가</h2>
+<p class="lead">유입경로 캡처가 있는 5개월(2024.10 ~ 2025.02)의 경로를 6개 그룹으로 묶었습니다.</p>
+<div class="grid2">
+  <div class="card">
+    <h3>유입경로 그룹 비중</h3>
+    <div class="legend" id="lg-channel"></div>
+    <div id="ch-channel"></div>
+    <details><summary>표로 보기</summary><div id="tb-channel"></div></details>
+  </div>
+  <div class="card">
+    <h3>상위 20개 검색어 안에서 차지하는 비중</h3>
+    <div class="legend" id="lg-intent"></div>
+    <div id="ch-intent"></div>
+    <details><summary>표로 보기</summary><div id="tb-intent"></div></details>
+  </div>
+</div>
+
+<h2>3. 어떤 글이 방문을 만드는가</h2>
+<p class="lead">5개월 동안 상위 20위에 든 검색어를 글 주제별로 묶었습니다. 막대는 비율과 역산한 유입 건수로 추정한 건수입니다.</p>
+<div class="card">
+  <div class="legend" id="lg-topic"></div>
+  <div id="ch-topic"></div>
+  <details><summary>검색어 원본과 분류 보기</summary><div id="tb-keywords"></div></details>
+</div>
+<div class="card">
+  <h3>2026년 11월에 조회된 글 (작성 후 27~31개월)</h3>
+  <p class="lead" id="posts-note" style="margin-bottom:0"></p>
+  <div id="tb-posts"></div>
+</div>
+
+<h2>4. 정리: 관찰한 사실, 해석, 확인할 수 없는 부분</h2>
+<div class="find">
+  <div class="card"><div class="label">관찰한 사실</div><ul class="tight" id="facts"></ul></div>
+  <div class="card"><div class="label">해석 (가설)</div><ul class="tight" id="interp"></ul></div>
+  <div class="card"><div class="label">이 데이터로 확인할 수 없는 부분</div><ul class="tight" id="unknown"></ul></div>
+</div>
+
+<h2>5. 실행 제안: 브랜드 캠페인 콘텐츠에 적용한다면</h2>
+<div class="card">
+  <ol class="act">
+    <li><b>캠페인 성과를 '게시 직후 조회수'만이 아니라 '월별 잔존'으로 보고합니다.</b>
+      게시 후 월별 조회수에 감소 곡선을 맞추면 반감기(이 블로그는 약 <span class="hl-half"></span>개월)를 콘텐츠 수명 지표로 쓸 수 있습니다. 크리에이터나 콘텐츠 유형별로 반감기를 비교하면 오래 가는 콘텐츠를 고를 수 있습니다.</li>
+    <li><b>콘텐츠 가이드에 정보형 검색어(가격, 먹는 법, 사용법)를 넣고 효과를 실험합니다.</b>
+      이 블로그에서 가장 오래, 가장 많이 방문을 만든 글은 상품 정보와 조리법을 담은 글이었습니다. 다만 한 블로그의 관찰이므로, 같은 캠페인 안에서 정보형 문구를 넣은 콘텐츠와 넣지 않은 콘텐츠를 나눠 비교해 확인합니다.</li>
+    <li><b>급증한 달은 자동으로 표시하고, 그 달의 유입 검색어를 함께 저장합니다.</b>
+      2025.10과 2026.04의 급증은 그 달 검색어 기록이 없어 원인을 확인할 수 없었습니다. 수치만 저장하지 않고 원인을 확인할 근거도 함께 남기도록 수집 절차를 바꿉니다.</li>
+    <li><b>게시물별 월간 조회수를 매달 저장합니다.</b>
+      네이버 통계는 그 달 조회된 글만 순위로 보여 주기 때문에, 지난 기록이 없으면 체험단 글과 일반 글의 수명을 비교할 수 없습니다. 게시물 × 월 표를 쌓아야 유형별 비교가 가능합니다.</li>
+  </ol>
+</div>
+
+<h2>데이터 검증</h2>
+<p class="lead">파이프라인(<code>pipeline/build.py</code>)이 지표를 계산하기 전에 확인한 항목입니다. 오류 항목이 하나라도 실패하면 결과를 내보내지 않습니다.</p>
+<div class="card" id="checks"></div>
+
+<footer>
+  김채린 · 블로그 운영과 통계 수집, 체험단 글 분류, 분석 방향 선택은 직접 했고, 데이터 전사·처리 코드·테스트·대시보드 구현에는 AI 코딩 에이전트(Claude)를 썼습니다. 자세한 분담은 저장소 README에 적었습니다.
+</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+</div>
+
+<script>
+(async function(){
+const D = await (await fetch('data.json')).json();
+const css = n => getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(n).trim();
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs={}, parent) => { const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; };
+const h = (tag, txt, cls) => { const e=document.createElement(tag); if(txt!=null) e.textContent=txt; if(cls) e.className=cls; return e; };
+const fmt = n => n.toLocaleString('ko-KR');
+const pct = (x,d=1) => (x*100).toFixed(d)+'%';
+const ym = m => m.replace('-','.');
+const tip = document.getElementById('tip');
+function showTip(evt, title, rows){
+  tip.replaceChildren(h('div',title,'t'));
+  rows.forEach(([c,lab,val])=>{ const r=h('div',null,'r'); const l=h('span'); if(c){const i=h('i');i.style.background=c;l.appendChild(i);} l.appendChild(document.createTextNode(lab)); r.append(l,h('b',val)); tip.appendChild(r); });
+  tip.style.display='block';
+  const x=evt.clientX ?? (evt.target.getBoundingClientRect().left), y=evt.clientY ?? evt.target.getBoundingClientRect().top;
+  const w=tip.offsetWidth; tip.style.left=Math.min(x+14, innerWidth-w-8)+'px'; tip.style.top=(y+14)+'px';
+}
+const hideTip=()=>tip.style.display='none';
+function legend(id, items){ const L=document.getElementById(id); items.forEach(([kind,c,lab])=>{ const s=h('span'); const k=h('i',null,kind==='line'?'key-line':kind==='dash'?'key-dash':'key-rect'); if(c) k.style.background=c; s.append(k, document.createTextNode(lab)); L.appendChild(s); }); }
+function table(id, head, rows, numCols=[]){ const t=h('table'); const tr=h('tr'); head.forEach((x,i)=>{const th=h('th',x); if(numCols.includes(i)) th.className='n'; tr.appendChild(th);}); t.appendChild(tr);
+  rows.forEach(r=>{ const tr=h('tr'); r.forEach((x,i)=>{ const td=h('td'); if(x instanceof Node) td.appendChild(x); else td.textContent=x; if(numCols.includes(i)) td.className='n'; tr.appendChild(td);}); t.appendChild(tr); });
+  document.getElementById(id).appendChild(t); }
+
+const M = D.monthly, K = D.kpi, dec = D.decay.excluding_spikes, decAll = D.decay.all;
+const yoyCalm = D.yoy.filter(r => !M.find(m=>m.month===r.month).spike).map(r=>r.yoy_views);
+const inflow = D.inflow;
+const minmax = a => [Math.min(...a), Math.max(...a)];
+const [ss0, ss1] = minmax(inflow.map(r=>r.search_share));
+const kiriShare = D.intent.map(r=>r.kirimochi_share_of_top20);
+const infoShare = D.intent.map(r=>r.info_share_of_top20);
+const P = D.post_summary;
+document.querySelectorAll('.hl-half').forEach(e=>e.textContent=dec.half_life_months.toFixed(1));
+
+// ---------- KPI
+[[fmt(K.total_views)+'회', `26개월 누적 조회수 (${ym(M[0].month)} ~ ${ym(K.latest_month)})`],
+ [pct(dec.monthly_change,1), `월평균 조회수 변화. 반감기 약 ${dec.half_life_months.toFixed(1)}개월`],
+ [`${ss0.toFixed(0)}~${ss1.toFixed(0)}%`, '검색으로 들어온 유입 비중 (5개월)'],
+ [`${pct(Math.min(...kiriShare.slice(2)),0)}~${pct(Math.max(...kiriShare.slice(2)),0)}`, '글 1개(돈키호테 키리모찌)가 상위 20개 검색어 유입에서 차지한 비중 (2024.12~2025.02)']
+].forEach(([v,l])=>{ const d=h('div',null,'kpi'); d.append(h('div',v,'v'), h('div',l,'l')); document.getElementById('kpis').appendChild(d); });
+
+// ---------- 차트 1: 월별 트래픽
+(function(){
+  const W=980,H=320,m={l:44,r:76,t:16,b:40}, iw=W-m.l-m.r, ih=H-m.t-m.b;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'월별 조회수와 순방문자수 추이'},document.getElementById('ch-traffic'));
+  const ymax=500, x=i=>m.l+i*iw/(M.length-1), y=v=>m.t+ih-v/ymax*ih;
+  [0,100,200,300,400,500].forEach(v=>{ el('line',{x1:m.l,x2:m.l+iw,y1:y(v),y2:y(v),stroke:v?css('--grid'):css('--axis'),'stroke-width':1},svg); el('text',{x:m.l-8,y:y(v)+4,'text-anchor':'end',class:'tick'},svg).textContent=v; });
+  M.forEach((r,i)=>{ if(r.month.endsWith('-01')||i===0||i===M.length-1||r.month.endsWith('-07')){ const t=el('text',{x:x(i),y:H-m.b+18,'text-anchor':'middle',class:'tick'},svg); t.textContent=r.month.endsWith('-01')||i===0?ym(r.month):r.month.slice(5)+'월'; } });
+  // 감소 곡선: t = 첫 달부터 경과 개월 (급증 달을 뺀 달로 적합)
+  const fitAt=i=>dec.intercept*Math.exp(dec.slope*i);
+  let dfit=''; for(let i=0;i<M.length;i++){ dfit+=(i?'L':'M')+x(i)+','+y(fitAt(i)); }
+  el('path',{d:dfit,fill:'none',stroke:css('--fit'),'stroke-width':1.5,'stroke-dasharray':'5 4'},svg);
+  const series=[['views',css('--s1'),'조회수'],['visitors',css('--s2'),'순방문자수']];
+  series.forEach(([k,c])=>{ el('path',{d:M.map((r,i)=>(i?'L':'M')+x(i)+','+y(r[k])).join(''),fill:'none',stroke:c,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},svg); });
+  // 급증 달 표시
+  M.forEach((r,i)=>{ if(r.spike){ el('circle',{cx:x(i),cy:y(r.views),r:4.5,fill:css('--surface-1'),stroke:css('--s1'),'stroke-width':2},svg);
+    if(i>0 && i<M.length-1){ const t=el('text',{x:x(i),y:y(r.views)-10,'text-anchor':'middle',class:'dl2'},svg); t.textContent='급증 '+r.views; } } });
+  // 직접 라벨
+  const last=M[M.length-1];
+  el('text',{x:x(M.length-1)+8,y:y(last.views)-2,class:'dl'},svg).textContent='조회수 '+last.views;
+  el('text',{x:x(M.length-1)+8,y:y(last.visitors)+14,class:'dl2'},svg).textContent='방문자 '+last.visitors;
+  el('text',{x:x(0)+8,y:y(M[0].views)+4,class:'dl'},svg).textContent=M[0].views+' (확인 가능한 첫 달)';
+  // 크로스헤어
+  const ch=el('line',{y1:m.t,y2:m.t+ih,stroke:css('--axis'),'stroke-width':1,visibility:'hidden'},svg);
+  const hit=el('rect',{x:m.l-10,y:m.t,width:iw+20,height:ih,class:'hit',tabindex:0},svg);
+  const pick=evt=>{ const b=svg.getBoundingClientRect(); const px=(evt.clientX-b.left)*W/b.width; return Math.max(0,Math.min(M.length-1,Math.round((px-m.l)/iw*(M.length-1)))); };
+  const show=(evt,i)=>{ const r=M[i]; ch.setAttribute('x1',x(i)); ch.setAttribute('x2',x(i)); ch.setAttribute('visibility','visible');
+    showTip(evt, ym(r.month)+(r.spike?' · 급증':'')+` · 마지막 글 후 ${r.months_since_last_post}개월`, [[css('--s1'),'조회수',fmt(r.views)],[css('--s2'),'순방문자수',fmt(r.visitors)],[null,'방문자당 조회',r.views_per_visitor.toFixed(2)],[null,'감소 곡선',Math.round(fitAt(i))+''] ]); };
+  hit.addEventListener('pointermove',e=>show(e,pick(e))); hit.addEventListener('pointerleave',()=>{hideTip();ch.setAttribute('visibility','hidden');});
+  let fi=M.length-1; hit.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft')fi=Math.max(0,fi-1); else if(e.key==='ArrowRight')fi=Math.min(M.length-1,fi+1); else return; e.preventDefault(); const b=svg.getBoundingClientRect(); show({clientX:b.left+x(fi)*b.width/W,clientY:b.top+40},fi); });
+  hit.addEventListener('blur',()=>{hideTip();ch.setAttribute('visibility','hidden');});
+  legend('lg-traffic',[['line',css('--s1'),'조회수'],['line',css('--s2'),'순방문자수'],['dash',null,'감소 곡선 (급증 달 제외 적합)']]);
+  const n=document.getElementById('decay-note');
+  n.append(document.createTextNode(`급증한 달(○)을 빼고 맞추면 조회수는 한 달에 약 ${Math.abs(dec.monthly_change*100).toFixed(1)}%씩 줄어, 약 ${dec.half_life_months.toFixed(1)}개월마다 절반이 됩니다. 급증 달까지 넣으면 월 ${Math.abs(decAll.monthly_change*100).toFixed(1)}%, 반감기 ${decAll.half_life_months.toFixed(1)}개월입니다. 계절 영향을 없애려고 같은 달끼리 비교해도, 급증 달을 뺀 모든 달이 1년 전보다 ${Math.abs(Math.max(...yoyCalm)*100).toFixed(0)}~${Math.abs(Math.min(...yoyCalm)*100).toFixed(0)}% 적었습니다.`));
+  table('tb-traffic',['월','조회수','순방문자수','방문자당 조회','전년 같은 달 대비','급증'],M.map(r=>[ym(r.month),fmt(r.views),fmt(r.visitors),r.views_per_visitor.toFixed(2),r.yoy_views==null?'–':(r.yoy_views*100).toFixed(0)+'%',r.spike?'예':'']),[1,2,3,4]);
+})();
+
+// ---------- 차트 2: 유입경로 그룹 (100% 누적 가로 막대)
+(function(){
+  const groups=[['네이버 검색','--s1'],['다음 검색','--s2'],['해외 검색엔진','--s3'],['네이버 플레이스','--s4'],['블로그 내부','--s5'],['포털 기타','--s6']];
+  const R=D.channel_groups, W=480, rowH=34, m={l:64,r:8,t:4,b:22}, iw=W-m.l-m.r, H=m.t+R.length*rowH+m.b;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'월별 유입경로 그룹 비중'},document.getElementById('ch-channel'));
+  [0,25,50,75,100].forEach(v=>{ const xx=m.l+v/100*iw; el('text',{x:xx,y:H-6,'text-anchor':'middle',class:'tick'},svg).textContent=v+'%'; });
+  R.forEach((r,ri)=>{ const yy=m.t+ri*rowH+6; el('text',{x:m.l-8,y:yy+15,'text-anchor':'end',class:'tick'},svg).textContent=ym(r.month);
+    let acc=0; groups.forEach(([g,v])=>{ const s=r[g]||0; if(!s) return; const w=s/100*iw; const rect=el('rect',{x:m.l+acc/100*iw+1,y:yy,width:Math.max(0,w-2),height:22,rx:3,fill:css(v),class:'bar',tabindex:0},svg);
+      const sh=e=>showTip(e, ym(r.month), [[css(v),g,s.toFixed(1)+'%']]); rect.addEventListener('pointermove',sh); rect.addEventListener('focus',sh); rect.addEventListener('pointerleave',hideTip); rect.addEventListener('blur',hideTip);
+      if(g==='네이버 검색'){ el('text',{x:m.l+acc/100*iw+8,y:yy+15,fill:'#ffffff','font-size':11,'font-weight':600},svg).textContent=s.toFixed(0)+'%'; }
+      acc+=s; }); });
+  legend('lg-channel',groups.map(([g,v])=>['rect',css(v),g]));
+  table('tb-channel',['월',...groups.map(g=>g[0]),'검색 합계','모바일','추정 유입 건수','조회수'],R.map(r=>{ const f=inflow.find(x=>x.month===r.month); return [ym(r.month),...groups.map(([g])=>(r[g]||0).toFixed(2)+'%'),f.search_share.toFixed(1)+'%',f.mobile_share.toFixed(1)+'%',fmt(f.inflow_count_est),fmt(f.views)]; }),[1,2,3,4,5,6,7,8,9,10]);
+})();
+
+// ---------- 차트 3: 키리모찌 글 / 정보형 검색어 비중
+(function(){
+  const R=D.intent, W=480,H=232,m={l:40,r:110,t:14,b:26}, iw=W-m.l-m.r, ih=H-m.t-m.b;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'상위 20개 검색어 중 키리모찌 글과 정보형 검색어 비중'},document.getElementById('ch-intent'));
+  const x=i=>m.l+i*iw/(R.length-1), y=v=>m.t+ih-v*ih;
+  [0,.25,.5,.75].forEach(v=>{ el('line',{x1:m.l,x2:m.l+iw,y1:y(v),y2:y(v),stroke:v?css('--grid'):css('--axis')},svg); el('text',{x:m.l-6,y:y(v)+4,'text-anchor':'end',class:'tick'},svg).textContent=(v*100)+'%'; });
+  R.forEach((r,i)=>el('text',{x:x(i),y:H-6,'text-anchor':'middle',class:'tick'},svg).textContent=ym(r.month));
+  const S=[['kirimochi_share_of_top20','--s1','키리모찌 글'],['info_share_of_top20','--s2','정보형 검색어']];
+  S.forEach(([k,v,lab])=>{ el('path',{d:R.map((r,i)=>(i?'L':'M')+x(i)+','+y(r[k])).join(''),fill:'none',stroke:css(v),'stroke-width':2},svg);
+    R.forEach((r,i)=>el('circle',{cx:x(i),cy:y(r[k]),r:4,fill:css(v),stroke:css('--surface-1'),'stroke-width':2},svg));
+    const l=R[R.length-1]; el('text',{x:x(R.length-1)+10,y:y(l[k])+4,class:'dl'},svg).textContent=lab+' '+pct(l[k],0); });
+  const ch=el('line',{y1:m.t,y2:m.t+ih,stroke:css('--axis'),visibility:'hidden'},svg);
+  const hit=el('rect',{x:m.l-12,y:m.t,width:iw+24,height:ih,class:'hit',tabindex:0},svg);
+  const show=(e,i)=>{ const r=R[i]; ch.setAttribute('x1',x(i));ch.setAttribute('x2',x(i));ch.setAttribute('visibility','visible'); showTip(e,ym(r.month)+' · 상위 20개 검색어 = 전체 유입의 '+r.top20_share.toFixed(1)+'%',S.map(([k,v,lab])=>[css(v),lab,pct(r[k])])); };
+  hit.addEventListener('pointermove',e=>{ const b=svg.getBoundingClientRect(); const px=(e.clientX-b.left)*W/b.width; show(e,Math.max(0,Math.min(R.length-1,Math.round((px-m.l)/iw*(R.length-1))))); });
+  hit.addEventListener('pointerleave',()=>{hideTip();ch.setAttribute('visibility','hidden');});
+  hit.addEventListener('focus',()=>{ const b=svg.getBoundingClientRect(); show({clientX:b.right-120,clientY:b.top+30},R.length-1); }); hit.addEventListener('blur',()=>{hideTip();ch.setAttribute('visibility','hidden');});
+  legend('lg-intent',S.map(([k,v,lab])=>['line',css(v),lab]));
+  table('tb-intent',['월','상위 20개 검색어 합계','키리모찌 글 비중','정보형 검색어 비중'],R.map(r=>[ym(r.month),r.top20_share.toFixed(2)+'%',pct(r.kirimochi_share_of_top20),pct(r.info_share_of_top20)]),[1,2,3]);
+})();
+
+// ---------- 차트 4: 주제별 추정 유입 건수
+(function(){
+  const T=D.keyword_topic_totals, W=980,rowH=26,m={l:170,r:60,t:4,b:4}, iw=W-m.l-m.r, H=m.t+T.length*rowH+m.b;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'글 주제별 추정 검색 유입 건수'},document.getElementById('ch-topic'));
+  const max=Math.max(...T.map(t=>t.count_est)), total=T.reduce((a,t)=>a+t.count_est,0);
+  el('line',{x1:m.l,x2:m.l,y1:m.t,y2:H-m.b,stroke:css('--axis')},svg);
+  T.forEach((t,i)=>{ const yy=m.t+i*rowH+5, w=t.count_est/max*iw, c=css(t.sponsored?'--s2':'--s1');
+    el('text',{x:m.l-10,y:yy+12,'text-anchor':'end',class:'tick',style:'font-size:12px;fill:var(--text-primary)'},svg).textContent=t.topic+(t.sponsored?' · 체험단':'');
+    const r=el('rect',{x:m.l,y:yy,width:Math.max(2,w),height:16,rx:3,fill:c,class:'bar',tabindex:0},svg);
+    const sh=e=>showTip(e,t.topic+(t.sponsored?' (체험단 글)':''),[[c,'추정 유입',fmt(t.count_est)+'건'],[null,'5개월 상위 20 검색어 중',pct(t.count_est/total)]]);
+    r.addEventListener('pointermove',sh); r.addEventListener('focus',sh); r.addEventListener('pointerleave',hideTip); r.addEventListener('blur',hideTip);
+    el('text',{x:m.l+w+8,y:yy+12,class:'dl2'},svg).textContent=t.count_est; });
+  legend('lg-topic',[['rect',css('--s1'),'직접 방문·구매 후 쓴 글'],['rect',css('--s2'),'체험단 글']]);
+  table('tb-keywords',['월','순위','검색어','비율','추정 건수','주제','유형'],D.keywords.map(k=>[ym(k.month),k.rank,k.keyword,k.share_pct.toFixed(2)+'%',k.count_est,k.topic,k.intent]),[1,3,4]);
+})();
+
+// ---------- 2026.11 게시물 표
+(function(){
+  document.getElementById('posts-note').textContent=`이 달 조회수 ${P.month_views}회 중 ${P.listed_views}회가 아래 ${P.posts_with_views}개 글에서 나왔습니다(나머지는 블로그 첫 화면 등). 조리법·상품 정보를 담은 정보형 글 ${P.info_posts}개가 ${P.info_post_views}회(${pct(P.info_post_views/P.listed_views,0)})를 차지했고, 체험단 글 ${P.sponsored_posts}개는 각 1회씩 ${P.sponsored_views}회였습니다. 한 달, 27회의 작은 표본이라 경향을 보여 주는 참고 자료입니다.`;
+  table('tb-posts',['순위','제목','조회','작성일','경과','유형'],D.posts_2026_11.map(p=>{ const tags=h('span'); if(p.info_post) tags.appendChild(h('span','정보형','tag')); if(p.sponsored){ tags.appendChild(h('span','체험단','tag sp')); } return [p.rank,p.title,p.views,p.written.replaceAll('-','.'),p.age_months+'개월',tags]; }),[0,2,4]);
+})();
+
+// ---------- 정리
+const add=(id,arr)=>arr.forEach(t=>document.getElementById(id).appendChild(h('li',t)));
+add('facts',[
+  `새 글이 없는데도 26개월 동안 매달 방문이 있었고, 2026.11에도 작성 후 ${P.age_min}~${P.age_max}개월 된 글 ${P.posts_with_views}개가 조회됐습니다.`,
+  `급증한 달을 빼면 조회수는 월 ${Math.abs(dec.monthly_change*100).toFixed(1)}%씩 줄었습니다. 같은 달끼리 비교해도 1년에 ${Math.abs(Math.max(...yoyCalm)*100).toFixed(0)}~${Math.abs(Math.min(...yoyCalm)*100).toFixed(0)}% 줄었습니다.`,
+  `유입의 ${ss0.toFixed(0)}~${ss1.toFixed(0)}%가 검색에서 왔고, 그중 네이버 통합검색 모바일 한 경로가 ${minmax(inflow.map(r=>r.top_channel_share)).map(v=>v.toFixed(0)).join('~')}%였습니다.`,
+  `2024.12~2025.02 상위 20개 검색어 유입의 ${pct(Math.min(...kiriShare.slice(2)),0)}~${pct(Math.max(...kiriShare.slice(2)),0)}가 키리모찌 글 하나로 들어왔습니다.`,
+]);
+add('interp',[
+  '이 블로그의 방문은 팔로워가 아니라 검색 노출로 생깁니다(이웃 방문은 매달 0~4회). 그래서 검색 노출이 줄어든 만큼 방문도 줄어든 것으로 보입니다.',
+  `상위 검색어에서 맛집·장소 이름의 비중은 줄고, '가격·먹는 법·굽는 법'처럼 정보를 찾는 검색의 비중은 ${pct(infoShare[1],0)}에서 ${pct(Math.max(...infoShare.slice(2)),0)}까지 커졌습니다. 정보형 글이 더 오래 유입을 만드는 것으로 보입니다.`,
+  '체험단 글이 일반 글보다 빨리 잊힌다고 단정할 수는 없습니다. 체험단 글은 3개뿐이고, 이 글들도 2년 넘게 꾸준히 조회됐습니다.',
+]);
+add('unknown',[
+  '2024.10 이전 기록: 캡처 범위가 2024.10부터라 글을 올리던 시기의 성과와 최고치는 알 수 없습니다. 452회는 확인 가능한 첫 달의 값입니다.',
+  '2025.10, 2026.04 급증 원인: 그 달 유입 검색어를 캡처하지 않았습니다.',
+  '글별 수명: 게시물 순위는 2026.11 한 달 것만 있어, 같은 글의 시간에 따른 변화를 볼 수 없습니다.',
+  '검색 순위 변화: 네이버 노출 순위나 경쟁 글 데이터는 없어서, 노출이 줄어든 이유는 확인할 수 없습니다.',
+]);
+
+// ---------- 검증
+const C=document.getElementById('checks');
+D.checks.forEach(c=>{ const r=h('div',null,'check'); r.append(h('span',c.level==='note'?'참고':(c.ok?'통과':'실패'),'st '+(c.level==='note'?'note':(c.ok?'ok':''))), (()=>{const d=h('div'); d.append(h('b',c.check), document.createTextNode(' · '+c.detail)); return d;})()); C.appendChild(r); });
+const r=h('div',null,'check'); r.append(h('span','통과','st ok'), (()=>{const d=h('div'); d.append(h('b','유입 건수 역산'), document.createTextNode(` · 네이버는 유입경로를 비율로만 보여 줍니다. 모든 비율을 소수 둘째 자리까지 그대로 재현하는 분모를 찾아 월별 유입 건수를 역산했습니다(${inflow.map(f=>ym(f.month)+' '+f.inflow_count_est+'건').join(', ')}). 역산한 건수는 같은 달 조회수의 ${pct(Math.min(...inflow.map(f=>f.inflow_count_est/f.views)),0)}~${pct(Math.max(...inflow.map(f=>f.inflow_count_est/f.views)),0)}로 일정해, 검색어별 건수 추정에 사용했습니다.`)); return d;})()); C.appendChild(r);
+})();
+</script>
+</body>
+</html>
