@@ -96,16 +96,16 @@ footer{margin-top:56px;font-size:12px;color:var(--text-secondary)}
 <div class="wrap">
 
 <header>
-  <h1>새 글 없이 27개월, 이미 올린 콘텐츠는 얼마나 오래 방문을 만드는가</h1>
-  <p class="sub">개인 네이버 블로그(맛집·카페·여행·생활 정보, 체험단 글 포함) 26개월 통계 분석</p>
+  <h1>새 글 없이 <span class="k-nopost">27</span>개월, 이미 올린 콘텐츠는 얼마나 오래 방문을 만드는가</h1>
+  <p class="sub">개인 네이버 블로그(맛집·카페·여행·생활 정보, 체험단 글 포함) <span class="k-months">26</span>개월 통계 분석</p>
   <p class="sub">마지막 글은 2024년 8월에 올렸고, 이후 새 글은 없습니다. 그래서 이 데이터는 <b>새 콘텐츠의 영향 없이, 이미 올린 콘텐츠의 성과가 시간에 따라 어떻게 줄어드는지</b>를 보여 줍니다.</p>
-  <p class="meta">데이터: 네이버 블로그 통계 캡처 → CSV 전사 · 기간 2024.10 ~ 2026.11 · 처리 코드와 지표 정의: <a href="https://github.com/chaern/blog-content-analytics">github.com/chaern/blog-content-analytics</a></p>
+  <p class="meta">데이터: 네이버 블로그 통계 캡처 → CSV 전사 · 기간 <span class="k-range">2024.10 ~ 2026.11</span> · 처리 코드와 지표 정의: <a href="https://github.com/chaern/blog-content-analytics">github.com/chaern/blog-content-analytics</a></p>
 </header>
 
 <section class="kpis" id="kpis"></section>
 
 <h2>1. 방문은 얼마나 빨리 줄어드는가</h2>
-<p class="lead">월별 조회수와 순방문자수. 회색 점선은 일시적으로 급증한 달을 뺀 22개월에 맞춘 지수 감소 곡선입니다.</p>
+<p class="lead">월별 조회수와 순방문자수. 회색 점선은 일시적으로 급증한 달을 뺀 <span class="k-calm">22</span>개월에 맞춘 지수 감소 곡선입니다.</p>
 <div class="card">
   <div class="legend" id="lg-traffic"></div>
   <div id="ch-traffic"></div>
@@ -138,7 +138,7 @@ footer{margin-top:56px;font-size:12px;color:var(--text-secondary)}
   <details><summary>검색어 원본과 분류 보기</summary><div id="tb-keywords"></div></details>
 </div>
 <div class="card">
-  <h3>2026년 11월에 조회된 글 (작성 후 27~31개월)</h3>
+  <h3 id="posts-title">최근 달에 조회된 글</h3>
   <p class="lead" id="posts-note" style="margin-bottom:0"></p>
   <div id="tb-posts"></div>
 </div>
@@ -165,7 +165,7 @@ footer{margin-top:56px;font-size:12px;color:var(--text-secondary)}
 </div>
 
 <h2>데이터 수집 자동화</h2>
-<p class="lead">통계 캡처를 손으로 옮겨 적던 일을 OCR과 검증 규칙으로 바꾼 도구입니다. 자세한 규칙과 평가는 저장소의 <code>extract/</code>와 README에 있습니다.</p>
+<p class="lead">통계 캡처를 손으로 옮겨 적던 일을 OCR과 검증 규칙으로 바꿨습니다. 매달 캡처를 저장소에 올리면 GitHub Actions가 변환·검증하고, 통과한 값만 데이터에 넣어 이 대시보드를 다시 만듭니다. 확인할 것이 있으면 GitHub 이슈로 알립니다. 자세한 규칙과 평가는 저장소의 README에 있습니다.</p>
 <div class="card" id="extract-card"></div>
 
 <h2>데이터 검증</h2>
@@ -211,10 +211,14 @@ const [ss0, ss1] = minmax(inflow.map(r=>r.search_share));
 const kiriShare = D.intent.map(r=>r.kirimochi_share_of_top20);
 const infoShare = D.intent.map(r=>r.info_share_of_top20);
 const P = D.post_summary;
+const setT=(sel,v)=>document.querySelectorAll(sel).forEach(e=>e.textContent=v);
+setT('.k-nopost',K.months_without_posts); setT('.k-months',K.months); setT('.k-calm',K.calm_months);
+setT('.k-range',`${ym(M[0].month)} ~ ${ym(K.latest_month)}`);
+document.title=`새 글 없이 ${K.months_without_posts}개월: 블로그 콘텐츠 성과 분석`;
 document.querySelectorAll('.hl-half').forEach(e=>e.textContent=dec.half_life_months.toFixed(1));
 
 // ---------- KPI
-[[fmt(K.total_views)+'회', `26개월 누적 조회수 (${ym(M[0].month)} ~ ${ym(K.latest_month)})`],
+[[fmt(K.total_views)+'회', `${K.months}개월 누적 조회수 (${ym(M[0].month)} ~ ${ym(K.latest_month)})`],
  [pct(dec.monthly_change,1), `월평균 조회수 변화. 반감기 약 ${dec.half_life_months.toFixed(1)}개월`],
  [`${ss0.toFixed(0)}~${ss1.toFixed(0)}%`, '검색으로 들어온 유입 비중 (5개월)'],
  [`${pct(Math.min(...kiriShare.slice(2)),0)}~${pct(Math.max(...kiriShare.slice(2)),0)}`, '글 1개(돈키호테 키리모찌)가 상위 20개 검색어 유입에서 차지한 비중 (2024.12~2025.02)']
@@ -310,14 +314,15 @@ document.querySelectorAll('.hl-half').forEach(e=>e.textContent=dec.half_life_mon
 
 // ---------- 2026.11 게시물 표
 (function(){
-  document.getElementById('posts-note').textContent=`이 달 조회수 ${P.month_views}회 중 ${P.listed_views}회가 아래 ${P.posts_with_views}개 글에서 나왔습니다(나머지는 블로그 첫 화면 등). 조리법·상품 정보를 담은 정보형 글 ${P.info_posts}개가 ${P.info_post_views}회(${pct(P.info_post_views/P.listed_views,0)})를 차지했고, 체험단 글 ${P.sponsored_posts}개는 각 1회씩 ${P.sponsored_views}회였습니다. 한 달, 27회의 작은 표본이라 경향을 보여 주는 참고 자료입니다.`;
-  table('tb-posts',['순위','제목','조회','작성일','경과','유형'],D.posts_2026_11.map(p=>{ const tags=h('span'); if(p.info_post) tags.appendChild(h('span','정보형','tag')); if(p.sponsored){ tags.appendChild(h('span','체험단','tag sp')); } return [p.rank,p.title,p.views,p.written.replaceAll('-','.'),p.age_months+'개월',tags]; }),[0,2,4]);
+  document.getElementById('posts-title').textContent=`${ym(P.month)}에 조회된 글 (작성 후 ${P.age_min}~${P.age_max}개월)`;
+  document.getElementById('posts-note').textContent=`이 달 조회수 ${P.month_views}회 중 ${P.listed_views}회가 아래 ${P.posts_with_views}개 글에서 나왔습니다(나머지는 블로그 첫 화면 등). 조리법·상품 정보를 담은 정보형 글 ${P.info_posts}개가 ${P.info_post_views}회(${pct(P.info_post_views/P.listed_views,0)})를 차지했고, 체험단 글 ${P.sponsored_posts}개는 ${P.sponsored_views}회였습니다. 한 달, ${P.listed_views}회의 작은 표본이라 경향을 보여 주는 참고 자료입니다.`;
+  table('tb-posts',['순위','제목','조회','작성일','경과','유형'],D.posts_latest.map(p=>{ const tags=h('span'); if(p.info_post) tags.appendChild(h('span','정보형','tag')); if(p.sponsored){ tags.appendChild(h('span','체험단','tag sp')); } return [p.rank,p.title,p.views,p.written.replaceAll('-','.'),p.age_months+'개월',tags]; }),[0,2,4]);
 })();
 
 // ---------- 정리
 const add=(id,arr)=>arr.forEach(t=>document.getElementById(id).appendChild(h('li',t)));
 add('facts',[
-  `새 글이 없는데도 26개월 동안 매달 방문이 있었고, 2026.11에도 작성 후 ${P.age_min}~${P.age_max}개월 된 글 ${P.posts_with_views}개가 조회됐습니다.`,
+  `새 글이 없는데도 ${K.months}개월 동안 매달 방문이 있었고, ${ym(P.month)}에도 작성 후 ${P.age_min}~${P.age_max}개월 된 글 ${P.posts_with_views}개가 조회됐습니다.`,
   `급증한 달을 빼면 조회수는 월 ${Math.abs(dec.monthly_change*100).toFixed(1)}%씩 줄었습니다. 같은 달끼리 비교해도 1년에 ${Math.abs(Math.max(...yoyCalm)*100).toFixed(0)}~${Math.abs(Math.min(...yoyCalm)*100).toFixed(0)}% 줄었습니다.`,
   `유입의 ${ss0.toFixed(0)}~${ss1.toFixed(0)}%가 검색에서 왔고, 그중 네이버 통합검색 모바일 한 경로가 ${minmax(inflow.map(r=>r.top_channel_share)).map(v=>v.toFixed(0)).join('~')}%였습니다.`,
   `2024.12~2025.02 상위 20개 검색어 유입의 ${pct(Math.min(...kiriShare.slice(2)),0)}~${pct(Math.max(...kiriShare.slice(2)),0)}가 키리모찌 글 하나로 들어왔습니다.`,
@@ -325,12 +330,12 @@ add('facts',[
 add('interp',[
   '이 블로그의 방문은 팔로워가 아니라 검색 노출로 생깁니다(이웃 방문은 매달 0~4회). 그래서 검색 노출이 줄어든 만큼 방문도 줄어든 것으로 보입니다.',
   `상위 검색어에서 맛집·장소 이름의 비중은 줄고, '가격·먹는 법·굽는 법'처럼 정보를 찾는 검색의 비중은 ${pct(infoShare[1],0)}에서 ${pct(Math.max(...infoShare.slice(2)),0)}까지 커졌습니다. 정보형 글이 더 오래 유입을 만드는 것으로 보입니다.`,
-  '체험단 글이 일반 글보다 빨리 잊힌다고 단정할 수는 없습니다. 체험단 글은 3개뿐이고, 이 글들도 2년 넘게 꾸준히 조회됐습니다.',
+  `체험단 글이 일반 글보다 빨리 잊힌다고 단정할 수는 없습니다. ${ym(P.month)}에 조회된 체험단 글은 ${P.sponsored_posts}개뿐이고, 이 글들도 2년 넘게 조회됐습니다.`,
 ]);
 add('unknown',[
   '2024.10 이전 기록: 캡처 범위가 2024.10부터라 글을 올리던 시기의 성과와 최고치는 알 수 없습니다. 452회는 확인 가능한 첫 달의 값입니다.',
   '2025.10, 2026.04 급증 원인: 그 달 유입 검색어를 캡처하지 않았습니다.',
-  '글별 수명: 게시물 순위는 2026.11 한 달 것만 있어, 같은 글의 시간에 따른 변화를 볼 수 없습니다.',
+  `글별 수명: 게시물 순위는 ${ym(P.month)} 한 달 것만 있어, 같은 글의 시간에 따른 변화를 볼 수 없습니다.`,
   '검색 순위 변화: 네이버 노출 순위나 경쟁 글 데이터는 없어서, 노출이 줄어든 이유는 확인할 수 없습니다.',
 ]);
 

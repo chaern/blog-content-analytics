@@ -1,0 +1,81 @@
+# 캡처를 올리면 자동으로 변환·검증하고, 통과한 값만 데이터에 반영한 뒤 대시보드를 갱신한다.
+# 사람이 확인할 것이 있으면 '캡처 검수' 이슈를 열고, 다 끝나면 닫는다.
+name: 캡처 자동 반영
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/screenshots/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: capture-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04   # Tesseract 5.3.4: 평가에 쓴 버전과 같음
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: OCR 설치 (Tesseract + 한국어)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q tesseract-ocr tesseract-ocr-kor
+          tesseract --version | head -1
+
+      - name: 패키지 설치
+        run: pip install -r requirements.txt
+
+      - name: 테스트 (실패하면 데이터를 건드리지 않고 멈춤)
+        run: python -m pytest -q
+
+      - name: 변환 → 검증 → 병합 → 대시보드 재생성
+        id: update
+        run: python pipeline/update.py
+
+      - name: 바뀐 데이터 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw data/extracted docs
+          if git diff --cached --quiet; then
+            echo "바뀐 것 없음"
+          else
+            git commit -m "자동 반영: 캡처 변환 결과 (${GITHUB_SHA::7})"
+            git push
+          fi
+
+      - name: 확인할 것이 있으면 이슈 열기/갱신
+        if: steps.update.outputs.needs_review == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create "캡처 검수" --color FBCA04 --description "자동 반영 중 사람이 확인할 것" --force
+          num=$(gh issue list --label "캡처 검수" --state open --json number --jq '.[0].number')
+          body_file=data/extracted/update_report.md
+          echo -e "\n---\n실행: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" >> "$body_file"
+          if [ -n "$num" ]; then
+            gh issue edit "$num" --body-file "$body_file"
+            gh issue comment "$num" --body "새 캡처로 다시 확인했습니다. 본문을 갱신했어요."
+          else
+            gh issue create --title "캡처 검수 필요" --label "캡처 검수" --body-file "$body_file"
+          fi
+
+      - name: 확인할 것이 없으면 열린 검수 이슈 닫기
+        if: steps.update.outputs.needs_review == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for num in $(gh issue list --label "캡처 검수" --state open --json number --jq '.[].number'); do
+            gh issue close "$num" --comment "모든 캡처가 반영되어 확인할 것이 없습니다."
+          done

@@ -168,7 +168,10 @@ def build() -> dict:
     traffic = pd.read_csv(RAW / "monthly_traffic.csv", dtype={"month": str})
     channels = pd.read_csv(RAW / "inflow_channels.csv", dtype={"month": str})
     keywords = pd.read_csv(RAW / "inflow_keywords.csv", dtype={"month": str})
-    posts = pd.read_csv(RAW / "top_posts_2026-11.csv", dtype={"written": str})
+    # 조회수 순위는 가장 최근 달의 캡처를 쓴다 (data/raw/top_posts_YYYY-MM.csv)
+    post_file = sorted(RAW.glob("top_posts_*.csv"))[-1]
+    posts_month = post_file.stem.replace("top_posts_", "")
+    posts = pd.read_csv(post_file, dtype={"written": str})
 
     checks = validate(traffic, channels, keywords)
     failed = [c for c in checks if c["level"] == "error" and not c["ok"]]
@@ -229,13 +232,14 @@ def build() -> dict:
     kiri = topic_month.get("돈키호테 키리모찌")
     kiri_ratio = (kiri / covered).round(3).rename("kirimochi_share_of_top20")
 
-    # --- 2026.11 게시물
-    posts["age_months"] = [(pd.Period("2026-11", "M") - pd.Period(d[:7], "M")).n for d in posts.written]
+    # --- 최근 달 게시물
+    posts["age_months"] = [(pd.Period(posts_month, "M") - pd.Period(d[:7], "M")).n for d in posts.written]
     posts["info_post"] = posts.title.str.contains("굽는법|시간 온도")
     post_summary = {
         "posts_with_views": int(len(posts)),
         "listed_views": int(posts.views.sum()),
-        "month_views": int(wide.loc[wide.month == "2026-11", "views"].iloc[0]),
+        "month": posts_month,
+        "month_views": int(wide.loc[wide.month == posts_month, "views"].iloc[0]),
         "info_posts": int(posts.info_post.sum()),
         "info_post_views": int(posts.loc[posts.info_post, "views"].sum()),
         "sponsored_posts": int(posts.sponsored.sum()),
@@ -271,13 +275,15 @@ def build() -> dict:
         "intent": pd.concat([intent_month, intent_ratio, kiri_ratio, covered], axis=1)
                     .reset_index().to_dict(orient="records"),
         "keywords": keywords.drop(columns=["inflow_count_est"]).to_dict(orient="records"),
-        "posts_2026_11": posts.to_dict(orient="records"),
+        "posts_latest": posts.to_dict(orient="records"),
         "post_summary": post_summary,
         "kpi": {
             "peak_month": peak.month, "peak_views": int(peak.views),
             "latest_month": latest.month, "latest_views": int(latest.views),
             "total_views": int(wide.views.sum()),
             "months": int(len(wide)),
+            "months_without_posts": int(wide.months_since_last_post.iloc[-1]),
+            "calm_months": int((~wide.spike).sum()),
         },
     }
     DOCS.mkdir(exist_ok=True)

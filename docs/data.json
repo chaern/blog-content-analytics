@@ -1722,7 +1722,7 @@
    "count_est": 1
   }
  ],
- "posts_2026_11": [
+ "posts_latest": [
   {
    "rank": 1,
    "title": "고구마 에어프라이어 시간 온도 고구마 굽는법",
@@ -1835,6 +1835,7 @@
  "post_summary": {
   "posts_with_views": 12,
   "listed_views": 27,
+  "month": "2026-11",
   "month_views": 36,
   "info_posts": 2,
   "info_post_views": 9,
@@ -1851,6 +1852,8 @@
   "latest_month": "2026-11",
   "latest_views": 36,
   "total_views": 2526,
-  "months": 26
+  "months": 26,
+  "months_without_posts": 27,
+  "calm_months": 22
  }
 }
