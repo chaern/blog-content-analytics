@@ -1,0 +1,203 @@
+{
+ "summary": {
+  "screenshots": 11,
+  "seconds": 22.0,
+  "numbers": 461,
+  "numbers_ok": 453,
+  "screens_with_number_error": 4,
+  "caught": 4,
+  "passed_with_error": 0,
+  "false_alarm": 1,
+  "auto_passed": 6,
+  "keyword_text_exact": "121",
+  "cross_check_issues": []
+ },
+ "screens": [
+  {
+   "file": "inflow_2024-10.png",
+   "kind": "inflow",
+   "period": "2024-10",
+   "passed": false,
+   "numbers": 33,
+   "numbers_ok": 32,
+   "texts": 33,
+   "texts_exact": 26,
+   "text_similarity": 0.916,
+   "wrong": [
+    "네이버 블로그검색_PC 1.71%: 없음"
+   ],
+   "issues": [
+    "유입경로 이름 확인 필요: '08407_모바일 / Daum_©&b}2' → 'Daum_모바일'로 추정 (0.60)",
+    "유입경로 이름 확인 필요: '네이버 동 합검색『< / Hole} SBSH_PC' → '네이버 통합검색_PC'로 추정 (0.77)",
+    "유입경로 이름 확인 필요: 'Daum 검색<' → 'Daum 검색_PC'로 추정 (0.80)",
+    "유입경로 이름 확인 필요: '네이버 SPAYpc / Hoje] S2Ag4_Pc' → '네이버 카페_PC'로 추정 (0.72)",
+    "유입경로 이름 확인 필요: '네이버 이 미 지 검 색.ㅁ<' → '네이버 이미지검색_PC'로 추정 (0.80)"
+   ]
+  },
+  {
+   "file": "inflow_2024-11.png",
+   "kind": "inflow",
+   "period": "2024-11",
+   "passed": false,
+   "numbers": 33,
+   "numbers_ok": 31,
+   "texts": 33,
+   "texts_exact": 25,
+   "text_similarity": 0.92,
+   "wrong": [
+    "네이버 통합검색_모바일 67.11%: 없음",
+    "네이버 통합검색_PC 5.26%: [67.11]"
+   ],
+   "issues": [
+    "유입경로 이름 확인 필요: '네이버 통합검색 Sey / 40/4] Fada Shy' → '네이버 통합검색_PC'로 추정 (0.74)",
+    "유입경로 이름 확인 필요: '네이버 SBAPc / Hole} SBSH_PC' → '네이버 카페_PC'로 추정 (0.77)",
+    "유입경로 이름 확인 필요: '08407_모바일 / Daum_©&b}2' → 'Daum_모바일'로 추정 (0.60)",
+    "유입경로 이름 확인 필요: '네이버 블로그검색『<' → '네이버 블로그검색_PC'로 추정 (0.90)",
+    "유입경로 이름 확인 필요: 'Daum B44_PC' → 'Daum 검색_PC'로 추정 (0.81)"
+   ]
+  },
+  {
+   "file": "inflow_2024-12.png",
+   "kind": "inflow",
+   "period": "2024-12",
+   "passed": false,
+   "numbers": 33,
+   "numbers_ok": 33,
+   "texts": 33,
+   "texts_exact": 25,
+   "text_similarity": 0.917,
+   "wrong": [],
+   "issues": [
+    "유입경로 이름 확인 필요: 'Daum 검색_『<' → 'Daum 검색_PC'로 추정 (0.85)",
+    "유입경로 이름 확인 필요: '네이버 동함 검 색_『< / Hoje] SHS4_PC' → '네이버 통합검색_PC'로 추정 (0.66)"
+   ]
+  },
+  {
+   "file": "inflow_2025-01.png",
+   "kind": "inflow",
+   "period": "2025-01",
+   "passed": false,
+   "numbers": 34,
+   "numbers_ok": 33,
+   "texts": 34,
+   "texts_exact": 28,
+   "text_similarity": 0.94,
+   "wrong": [
+    "네이버 통합검색_모바일 60.34%: [3.45]"
+   ],
+   "issues": [
+    "유입경로 이름 확인 필요: '네이버 블로그검 색.『ㅁ<' → '네이버 블로그검색_PC'로 추정 (0.86)",
+    "유입경로 이름 확인 필요: '네이버 동함 검색_『< / Hole} SBSH_PC' → '네이버 통합검색_PC'로 추정 (0.66)",
+    "유입경로 이름 확인 필요: 'Daum 검색 『<' → 'Daum 검색_PC'로 추정 (0.85)",
+    "유입경로 이름 확인 필요: '08417._모바일 / Daum_©&b}2' → 'Daum_모바일'로 추정 (0.60)",
+    "유입경로 이름 확인 필요: '네이버 플레이스『ㅁ<' → '네이버 플레이스_PC'로 추정 (0.84)",
+    "유입경로 이름 확인 필요: '네이버 이 미 지 검색_.『ㅁ<' → '네이버 이미지검색_PC'로 추정 (0.86)",
+    "유입경로 비율 합계 43.11% (100%여야 함) → 잘못 읽은 비율이 있음",
+    "모든 유입경로 비율을 설명하는 유입 건수가 없음 → 잘못 읽은 비율이 있음"
+   ]
+  },
+  {
+   "file": "inflow_2025-02.png",
+   "kind": "inflow",
+   "period": "2025-02",
+   "passed": false,
+   "numbers": 32,
+   "numbers_ok": 28,
+   "texts": 32,
+   "texts_exact": 17,
+   "text_similarity": 0.687,
+   "wrong": [
+    "네이버 통합검색_PC 4.24%: 없음",
+    "네이버 블로그검색_PC 2.54%: 없음",
+    "Daum 검색_PC 0.85%: 없음",
+    "검색어 20위 0.85%: None"
+   ],
+   "issues": [
+    "유입경로 이름 확인 필요: '네이버 SHAPC / Hole} SBSH_PC' → '네이버 카페_PC'로 추정 (0.77)",
+    "유입경로 이름 확인 필요: '네이버 STAYpc / Hoje] S2Ag4_Pc' → '네이버 지도_PC'로 추정 (0.72)",
+    "유입경로 이름 확인 필요: 'Daum 검색_6< / Daum GA4_PC' → 'Daum_PC'로 추정 (0.90)",
+    "유입경로 이름 확인 필요: '08017_모바일 / Daum_©&b}2' → 'Daum_모바일'로 추정 (0.60)",
+    "유입경로 이름 확인 필요: '네이버 메 인_모바일_흉판' → '네이버 메인_모바일_홈판'로 추정 (0.80)",
+    "검색어가 19개 (화면에는 20개) → 빠지거나 잘못 나뉜 행이 있음"
+   ]
+  },
+  {
+   "file": "top_posts_2026-11.png",
+   "kind": "top_posts",
+   "period": "2026-11",
+   "passed": true,
+   "numbers": 36,
+   "numbers_ok": 36,
+   "texts": 12,
+   "texts_exact": 4,
+   "text_similarity": 0.877,
+   "wrong": [],
+   "issues": []
+  },
+  {
+   "file": "views_2025-10.png",
+   "kind": "views",
+   "period": "2025-10",
+   "passed": true,
+   "numbers": 52,
+   "numbers_ok": 52,
+   "texts": 0,
+   "texts_exact": 0,
+   "text_similarity": null,
+   "wrong": [],
+   "issues": []
+  },
+  {
+   "file": "views_2026-11.png",
+   "kind": "views",
+   "period": "2026-11",
+   "passed": true,
+   "numbers": 52,
+   "numbers_ok": 52,
+   "texts": 0,
+   "texts_exact": 0,
+   "text_similarity": null,
+   "wrong": [],
+   "issues": []
+  },
+  {
+   "file": "visitors_2025-10.png",
+   "kind": "visitors",
+   "period": "2025-10",
+   "passed": true,
+   "numbers": 52,
+   "numbers_ok": 52,
+   "texts": 0,
+   "texts_exact": 0,
+   "text_similarity": null,
+   "wrong": [],
+   "issues": []
+  },
+  {
+   "file": "visitors_2025-10_again.png",
+   "kind": "visitors",
+   "period": "2025-10",
+   "passed": true,
+   "numbers": 52,
+   "numbers_ok": 52,
+   "texts": 0,
+   "texts_exact": 0,
+   "text_similarity": null,
+   "wrong": [],
+   "issues": []
+  },
+  {
+   "file": "visitors_2026-11.png",
+   "kind": "visitors",
+   "period": "2026-11",
+   "passed": true,
+   "numbers": 52,
+   "numbers_ok": 52,
+   "texts": 0,
+   "texts_exact": 0,
+   "text_similarity": null,
+   "wrong": [],
+   "issues": []
+  }
+ ]
+}
