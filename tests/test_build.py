@@ -9,8 +9,9 @@ import build  # noqa: E402
 
 
 @pytest.fixture(scope="module")
-def data():
-    return build.build()
+def data(tmp_path_factory):
+    d = tmp_path_factory.mktemp("build")
+    return build.build(out_dir=d / "processed", docs_dir=d / "docs")
 
 
 def test_all_error_checks_pass(data):

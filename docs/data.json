@@ -303,19 +303,19 @@
  ],
  "decay": {
   "all": {
-   "monthly_change": -0.0981746098438,
-   "half_life_months": 6.707809398344209,
-   "intercept": 251.52666340291668,
-   "slope": -0.1033343584167799,
+   "monthly_change": -0.0981746098,
+   "half_life_months": 6.7078093983,
+   "intercept": 251.5266634029,
+   "slope": -0.1033343584,
    "from": "2024-10",
    "to": "2026-11",
    "n": 26
   },
   "excluding_spikes": {
-   "monthly_change": -0.10330701773438966,
-   "half_life_months": 6.356713810502933,
-   "intercept": 240.15203942307195,
-   "slope": -0.10904174723340337,
+   "monthly_change": -0.1033070177,
+   "half_life_months": 6.3567138105,
+   "intercept": 240.1520394231,
+   "slope": -0.1090417472,
    "from": "2024-11",
    "to": "2026-10",
    "n": 22

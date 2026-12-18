@@ -164,7 +164,8 @@ def validate(traffic: pd.DataFrame, channels: pd.DataFrame, keywords: pd.DataFra
 
 
 # ---------------------------------------------------------------- 메인
-def build() -> dict:
+def build(out_dir: Path = OUT, docs_dir: Path = DOCS) -> dict:
+    """out_dir·docs_dir 를 바꾸면 저장소 파일을 건드리지 않고 실행할 수 있다 (테스트용)."""
     traffic = pd.read_csv(RAW / "monthly_traffic.csv", dtype={"month": str})
     channels = pd.read_csv(RAW / "inflow_channels.csv", dtype={"month": str})
     keywords = pd.read_csv(RAW / "inflow_keywords.csv", dtype={"month": str})
@@ -251,11 +252,11 @@ def build() -> dict:
     }
 
     # --- 내보내기
-    OUT.mkdir(parents=True, exist_ok=True)
-    wide.to_csv(OUT / "monthly_traffic_metrics.csv", index=False)
-    inflow.to_csv(OUT / "inflow_summary.csv", index=False)
-    keywords.to_csv(OUT / "keywords_classified.csv", index=False)
-    channels.to_csv(OUT / "channels_classified.csv", index=False)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    wide.to_csv(out_dir / "monthly_traffic_metrics.csv", index=False)
+    inflow.to_csv(out_dir / "inflow_summary.csv", index=False)
+    keywords.to_csv(out_dir / "keywords_classified.csv", index=False)
+    channels.to_csv(out_dir / "channels_classified.csv", index=False)
 
     peak = wide.loc[wide.views.idxmax()]
     latest = wide.iloc[-1]
@@ -286,8 +287,8 @@ def build() -> dict:
             "calm_months": int((~wide.spike).sum()),
         },
     }
-    DOCS.mkdir(exist_ok=True)
-    (DOCS / "data.json").write_text(json.dumps(_clean(data), ensure_ascii=False, indent=1,
+    docs_dir.mkdir(parents=True, exist_ok=True)
+    (docs_dir / "data.json").write_text(json.dumps(_clean(data), ensure_ascii=False, indent=1,
                                                default=_json_default, allow_nan=False),
                                     encoding="utf-8")
     return data
@@ -299,8 +300,9 @@ def _clean(o):
         return {k: _clean(v) for k, v in o.items()}
     if isinstance(o, list):
         return [_clean(v) for v in o]
-    if isinstance(o, float) and math.isnan(o):
-        return None
+    if isinstance(o, float):
+        # 운영체제마다 마지막 자리가 달라 매번 '변경'으로 잡히지 않도록 반올림
+        return None if math.isnan(o) else round(o, 10)
     return o
 
 
